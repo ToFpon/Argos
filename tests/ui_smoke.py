@@ -601,7 +601,15 @@ def steps(app):
     from argos.ui.thumbs import shared as _sh
     _sh(128).get(os.path.join(icons, "icone.svg"), os.path.getmtime(os.path.join(icons, "icone.svg")), res.append)
     yield lambda: res
-    check(res[0] and res[0][0].get_width() == 48 and not res[0][1], "icône : vignette à sa vraie taille, sans cadre")
+    check(res[0] and res[0][0].get_width() == 96 and not res[0][1], "SVG : vignette redessinée à 75 % de la case, sans cadre")
+    with open(os.path.join(icons, "mini-symbolic.svg"), "w") as fh:
+        fh.write('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect width="16" height="8" '
+                 'fill="#bebebe"/></svg>')
+    _sh(128).get(os.path.join(icons, "mini-symbolic.svg"), os.path.getmtime(os.path.join(icons, "mini-symbolic.svg")),
+                 res.append)
+    yield lambda: len(res) > 1
+    check(res[1] and (res[1][0].get_width(), res[1][0].get_height()) == (96, 48),
+          f"SVG de 16 px : agrandi net, proportions gardées ({res[1] and res[1][0].get_width()})")
     check(abs(win.view._hires.get_width() - 48 * win.view.zoom) < 4, "SVG : rendu net à la taille affichée")
     win.view.set_zoom(win.view.zoom * 2)
     yield lambda: abs(win.view._hires.get_width() - 48 * win.view.zoom) < 4

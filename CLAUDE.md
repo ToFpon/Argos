@@ -78,7 +78,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
 - Présentation de gThumb (captures comparatives de Tof, 22/11/2026) : grille de PHOTOS seulement (les dossiers sont
   dans l'arbre ; dossier sans image = « Aucune image »), cases de 128 px (`grid_size`, défaut de gThumb), bande de
   96 px ; vignette préparée à la taille de la case par `thumbs` (un chargeur par taille : `shared(px)`, résultat
-  (texture, photo)), JAMAIS plus grande que l'image (icône de 48 px = 48 px), centrée ; photo (pas de transparence)
+  (texture, photo)), JAMAIS plus grande que l'image (icône PNG de 48 px = 48 px) SAUF un SVG, redessiné net à 75 % de la case quelle
+  que soit sa taille (`thumbs.SVG_FILL`, demande de Tof : icônes symboliques de 16 px = des points), centrée ; photo (pas de transparence)
   dans un cadre blanc + ombre (`picture.argos-photo`, exception voulue aux couleurs du thème : le « tirage »), icône
   sans cadre. Arbre : PAS `single_click_activate` (il sélectionnait la ligne sous le pointeur : la sélection
   suivait la souris) — choisir une ligne (`notify::selected-item`) ouvre le dossier, `reveal` sélectionne sans

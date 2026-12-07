@@ -19,8 +19,13 @@ from ..backend import thumbnails  # noqa: E402
 from ..backend.folder import is_video  # noqa: E402
 from ..backend.loader import image_size  # noqa: E402
 
+
+def is_vector(path: str) -> bool:
+    return path.lower().endswith((".svg", ".svgz"))
+
 WORKERS = 3
 FRAME = 3                           # cadre blanc des photos (base.css, .argos-photo)
+SVG_FILL = 0.75                      # un SVG (dessin vectoriel) occupe 75 % de la case, quelle que soit sa taille
 KEEP = 600                           # textures gardées en mémoire (≈ 600 × 256² × 4 = 150 Mo au pire)
 
 
@@ -75,7 +80,17 @@ class ThumbLoader:
 
     def _make(self, path: str, mtime: float):
         """(texture, photo) à la taille de la case, comme gThumb : jamais plus grande que l'image elle-même (une
-        icône de 48 px reste à 48 px), photo = sans transparence (elle aura un cadre). None si impossible."""
+        icône de 48 px reste à 48 px), photo = sans transparence (elle aura un cadre). None si impossible.
+        SVG (demande de Tof : les icônes symboliques de 16 px étaient des points) : redessiné à la taille de la case,
+        net, quelle que soit sa taille déclarée."""
+        if is_vector(path):
+            box = round(self.pixels * SVG_FILL)
+            try:
+                pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, box, box, True)
+            except GLib.Error:
+                pb = None
+            if pb is not None:
+                return Gdk.Texture.new_for_pixbuf(pb), False
         pb = self._cached(path, mtime)
         if pb is None and not thumbnails.failed(path, mtime):
             kind = "video/" if is_video(path) else "image/"
