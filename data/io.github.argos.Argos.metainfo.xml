@@ -69,6 +69,13 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.5" date="2026-12-07">
+      <description>
+        <ul>
+          <li>SVG images are drawn sharp at the size of the thumbnail, whatever their own size: small symbolic icons are readable</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.4" date="2026-11-28">
       <description>
         <ul>

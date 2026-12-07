@@ -1,3 +1,10 @@
+argos-viewer (0.4.5~noble1) noble; urgency=medium
+
+  * Vignettes : les SVG sont dessinés nets à la taille de la case, quelle
+    que soit leur taille (les petites icônes symboliques sont lisibles).
+
+ -- Tof <nourpon@gmail.com>  Mon, 07 Dec 2026 06:56:07 +0000
+
 argos-viewer (0.4.4~noble1) noble; urgency=medium
 
   * « Garder le zoom » : la réduction passe de nouveau à la photo
