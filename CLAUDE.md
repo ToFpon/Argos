@@ -46,8 +46,9 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   de loader : webp-pixbuf-loader, heif-gdk-pixbuf…). `Loader` : un fil, la photo voulue d'abord puis les voisines
   (±1, +2), cache de 7. PIÈGE corrigé : le rappel d'une photo déjà en cache capturait une variable remise à None.
 - `backend/thumbnails.py` : copie de celui d'Odysseus (freedesktop ~/.cache/thumbnails, partagé avec Nautilus,
-  échecs dans fail/argos-0.1). `ui/thumbs.py` : deux fils, DERNIÈRE demande servie d'abord, case recyclée =
-  demande abandonnée, 600 textures gardées.
+  échecs dans fail/argos-0.1). `ui/thumbs.py` : trois fils, demandes servies DANS L'ORDRE (GTK lie les cases
+  de haut en bas ; retour de Tof : en « dernière d'abord », la grille se remplissait du BAS vers le haut, troublant ;
+  `test_thumb_order`), redemandée = garde sa place, case recyclée = demande abandonnée, 600 textures gardées.
 - `backend/edit.py` : ImageMagick (`magick` sinon `convert`) — `[0]` + `-auto-orient` d'abord (ce qu'on voit est
   ce qu'on enregistre), `-rotate`, `-crop LxH+X+Y +repage` (coordonnées de l'image TOURNÉE), qualité JPEG / WebP
   de l'original (`identify %Q`, sinon 92), fond blanc pour JPEG / BMP. Sortie sous un nom caché `.argos-*` dans

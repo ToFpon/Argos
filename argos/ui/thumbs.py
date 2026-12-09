@@ -1,6 +1,8 @@
 """Miniatures de la grille et de la bande : cache freedesktop (~/.cache/thumbnails, partagé avec Nautilus et
-Odysseus), fabriquées sinon par deux fils. La DERNIÈRE demande passe en premier (les cases visibles quand on
-fait défiler vite), une demande devenue inutile (case recyclée) est abandonnée."""
+Odysseus), fabriquées sinon par trois fils. Servies DANS L'ORDRE des demandes (GTK lie les cases de haut en bas : la grille
+se remplit du haut vers le bas) ; une demande devenue inutile (case recyclée en faisant défiler) est abandonnée,
+donc les cases visibles passent vite quand même. Avant : la dernière demande d'abord — la grille se remplissait
+du BAS vers le haut, « troublant » (retour de Tof)."""
 
 from __future__ import annotations
 
@@ -47,9 +49,11 @@ class ThumbLoader:
                 tex = self._tex[path]
                 GLib.idle_add(lambda: (callback(tex), False)[1])
                 return
-            _m, cbs = self._queue.pop(path, (mtime, []))
-            cbs.append(callback)
-            self._queue[path] = (mtime, cbs)            # en fin : servie en premier (LIFO)
+            item = self._queue.get(path)
+            if item is not None:                        # déjà demandée : garde sa place dans la file
+                item[1].append(callback)
+            else:
+                self._queue[path] = (mtime, [callback])  # en fin de file (FIFO)
             self._cv.notify()
 
     def cancel(self, path: str, callback: Callable):
@@ -69,7 +73,7 @@ class ThumbLoader:
             with self._cv:
                 while not self._queue:
                     self._cv.wait()
-                path, (mtime, cbs) = self._queue.popitem(last=True)
+                path, (mtime, cbs) = self._queue.popitem(last=False)
             tex = self._make(path, mtime)
             with self._lock:
                 self._tex[path] = tex
