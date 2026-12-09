@@ -69,6 +69,13 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.6" date="2026-12-09">
+      <description>
+        <ul>
+          <li>Thumbnails fill the grid from top to bottom, in reading order</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.5" date="2026-12-07">
       <description>
         <ul>

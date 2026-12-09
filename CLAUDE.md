@@ -298,3 +298,4 @@ tools/screenshot.py SORTIE.png CHEMIN [--dark] [--size=LxH] [--zoom=F] [--info] 
    (`source-is-missing [site/index.html]`, vu à la 0.2.3 : pied de page à 577).
 4. Essai chez Tof.
 5. FAIT et publié en 0.4.5 (validé par Tof : « lisible, on voit bien les détails ») : SVG à la taille de la case.
+6. FAIT et publié en 0.4.6 (validé par Tof : « beaucoup mieux et plus logique ») : miniatures servies dans l'ordre (haut → bas).
