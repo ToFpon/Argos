@@ -290,8 +290,16 @@ def backup(path: str) -> str:
     """Copie de l'original avant de le remplacer (« Annuler » du toast) ; balayée au démarrage suivant."""
     os.makedirs(UNDO_DIR, mode=0o700, exist_ok=True)
     fd, copy = tempfile.mkstemp(dir=UNDO_DIR, suffix=os.path.splitext(path)[1])
-    os.close(fd)
-    shutil.copy2(path, copy)
+    try:
+        try:
+            shutil.copy2(path, copy)
+            os.fsync(fd)  # détecter aussi les erreurs différées avant de remplacer la photo
+        finally:
+            os.close(fd)
+    except OSError:
+        with contextlib.suppress(OSError):
+            os.remove(copy)
+        raise
     return copy
 
 
