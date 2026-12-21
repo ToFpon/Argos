@@ -45,6 +45,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   appliquée, `PixbufAnimation` gardée pour un GIF animé, erreur lisible + paquet à installer si le format n'a pas
   de loader : webp-pixbuf-loader, heif-gdk-pixbuf…). `Loader` : un fil, la photo voulue d'abord puis les voisines
   (±1, +2), cache de 7. PIÈGE corrigé : le rappel d'une photo déjà en cache capturait une variable remise à None.
+  forget et clear invalident aussi le décodage en cours. Le fil unique écarte le résultat périmé, sans
+  prendre les rappels de la nouvelle demande du même chemin (test_loader_invalidation).
 - `backend/thumbnails.py` : copie de celui d'Odysseus (freedesktop ~/.cache/thumbnails, partagé avec Nautilus,
   échecs dans fail/argos-0.1). `ui/thumbs.py` : trois fils, demandes servies DANS L'ORDRE (GTK lie les cases
   de haut en bas ; retour de Tof : en « dernière d'abord », la grille se remplissait du BAS vers le haut, troublant ;

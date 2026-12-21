@@ -218,11 +218,17 @@ class Loader:
     def forget(self, path: str):
         with self._lock:
             self._cache.pop(path, None)
+            if self._busy == path:
+                self._busy = None  # le fil unique écartera le résultat en cours
+                if self._waiters.get(path):
+                    self._wanted.insert(0, path)
 
     def clear(self):
         with self._lock:
             self._cache.clear()
             self._wanted.clear()
+            self._waiters.clear()
+            self._busy = None
 
     def request(self, path: str, callback: Optional[Callable[[Picture], None]] = None,
                 preload: tuple[str, ...] = ()):
@@ -250,6 +256,8 @@ class Loader:
                 self._busy = path
             pic = load(path)
             with self._lock:
+                if self._busy != path:
+                    continue  # invalidée pendant le décodage, garder les nouvelles demandes
                 self._busy = None
                 self._cache[path] = pic
                 self._cache.move_to_end(path)
