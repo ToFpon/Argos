@@ -353,6 +353,12 @@ class FileMenu:
                 return
 
             def work():
+                # Un lien ou un montage peut désigner le dossier de départ sous un autre nom.
+                try:
+                    if os.path.samefile(here, dest_dir):
+                        return
+                except OSError:
+                    pass  # laisser GIO signaler les erreurs pour chaque photo
                 ok, errors = [], []
                 for path in paths:
                     dest = edit.free_name(os.path.join(dest_dir, os.path.basename(path)))   # jamais d'écrasement
