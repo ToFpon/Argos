@@ -276,6 +276,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   (tests `test_missing_destination` et `test_unwritable_first_folder`).
   PIÈGE de test : `convert` d'un test qui FABRIQUE une photo au nom piégé se fait piéger
   aussi — la créer sous un nom sûr ailleurs puis la déplacer (`test_audit.photo`).
+- Nettoyage des copies « Annuler » : sous Linux, prendre le ctime de la copie (dernier changement de son inode).
+  Le mtime conservé par copy2 peut dater de plusieurs années dès la création de la copie (test_sweep_old_photo).
 - Photo ouverte par un lien symbolique : enregistrer (et « Annuler ») remplaçait le LIEN par un fichier ;
   maintenant la vraie photo est remplacée (`realpath` dans `edit.apply` / `restore`), le lien reste.
 - Enregistrer pendant un enregistrement (Ctrl+S deux fois, « Enregistrer ? » en changeant de photo pendant
