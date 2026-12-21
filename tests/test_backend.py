@@ -287,3 +287,34 @@ class ImageToolsTest(unittest.TestCase):
         gio.return_value.trash.assert_not_called()
         self.assertTrue(os.path.isfile(self.a))
         self.assertEqual(dims(os.path.join(self.d, "a.png")), (400, 200))
+
+    def test_replace_during_resize(self):
+        from unittest.mock import patch
+        sync = self.it._fsync
+        other = read(self.b)
+
+        def swap(path):
+            sync(path)
+            if path.endswith(".part"):
+                os.replace(self.b, self.a)
+
+        with patch.object(self.it, "_fsync", swap):
+            with self.assertRaises(self.it.ToolError):
+                self.it.process(self.it.Job(), [self.a], self.it.Options(resize="scale", replace=True))
+        self.assertEqual(read(self.a), other)
+        self.assertFalse(any(n.startswith(".argos-") for n in os.listdir(self.d)))
+
+    def test_change_before_trash(self):
+        from unittest.mock import patch
+        for changed in ("a.jpg", "a.png"):
+            with self.subTest(changed=changed):
+                make(self.a, "400x200", "red")
+                path = os.path.join(self.d, changed)
+                with patch.object(os, "sync", side_effect=lambda: shutil.copyfile(self.b, path)), \
+                        patch.object(self.it.Gio.File, "new_for_path") as gio:
+                    result = self.it.process(self.it.Job(), [self.a], self.it.Options(fmt="png", replace=True))
+                gio.return_value.trash.assert_not_called()
+                self.assertEqual(result.trashed, [])
+                self.assertEqual(len(result.errors), 1)
+                self.assertEqual(read(path), read(self.b))
+                os.remove(os.path.join(self.d, "a.png"))

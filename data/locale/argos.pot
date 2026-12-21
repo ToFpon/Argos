@@ -19,7 +19,7 @@ msgstr ""
 msgid "ImageMagick a dépassé le délai de cinq minutes."
 msgstr ""
 
-#: argos/backend/edit.py:252
+#: argos/backend/edit.py:252 argos/backend/imagetools.py:173
 msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
 msgstr ""
 
@@ -47,23 +47,23 @@ msgstr ""
 msgid "o"
 msgstr ""
 
-#: argos/backend/imagetools.py:186 argos/ui/filemenu.py:158
+#: argos/backend/imagetools.py:179 argos/ui/filemenu.py:158
 msgid "ImageMagick n'est pas installé"
 msgstr ""
 
-#: argos/backend/imagetools.py:257
+#: argos/backend/imagetools.py:260
 msgid "Aucune image n'a pu être traitée"
 msgstr ""
 
-#: argos/backend/imagetools.py:191
+#: argos/backend/imagetools.py:184
 msgid "{0} ({1} sur {2})"
 msgstr ""
 
-#: argos/backend/imagetools.py:208
+#: argos/backend/imagetools.py:204
 msgid "ImageMagick a échoué"
 msgstr ""
 
-#: argos/backend/imagetools.py:211
+#: argos/backend/imagetools.py:207
 msgid "Décodeur HEIC absent ? Installez-le avec :\n{0}"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgstr ""
 msgid "Ajouter un texte"
 msgstr ""
 
-#: argos/ui/annotate.py:362 argos/ui/annotate.py:505 argos/ui/common.py:222 argos/ui/filemenu.py:401
+#: argos/ui/annotate.py:362 argos/ui/annotate.py:511 argos/ui/common.py:222 argos/ui/filemenu.py:401
 msgid "Annuler"
 msgstr ""
 
@@ -179,15 +179,15 @@ msgstr ""
 msgid "Ajouter"
 msgstr ""
 
-#: argos/ui/annotate.py:474 argos/ui/window.py:1109 argos/ui/window.py:1200
+#: argos/ui/annotate.py:475 argos/ui/window.py:1109 argos/ui/window.py:1200
 msgid "Enregistrement impossible"
 msgstr ""
 
-#: argos/ui/annotate.py:504
+#: argos/ui/annotate.py:510
 msgid "Enregistrer les annotations ?"
 msgstr ""
 
-#: argos/ui/annotate.py:504
+#: argos/ui/annotate.py:510
 msgid "Les modifications seront perdues sinon."
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 msgid "Rétablir (Ctrl+Maj+Z)"
 msgstr ""
 
-#: argos/ui/annotate.py:180 argos/ui/annotate.py:506 argos/ui/image_dialog.py:33 argos/ui/window.py:230
+#: argos/ui/annotate.py:180 argos/ui/annotate.py:512 argos/ui/image_dialog.py:33 argos/ui/window.py:230
 msgid "Enregistrer"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Format inconnu"
 msgstr ""
 
-#: argos/ui/annotate.py:479
+#: argos/ui/annotate.py:480
 msgid "Image enregistrée : {0}"
 msgstr ""
 
@@ -271,7 +271,7 @@ msgstr ""
 msgid "annotée"
 msgstr ""
 
-#: argos/ui/annotate.py:505
+#: argos/ui/annotate.py:511
 msgid "Ne pas enregistrer"
 msgstr ""
 

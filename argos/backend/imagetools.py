@@ -168,6 +168,11 @@ def _fsync(path: str):
         os.close(fd)
 
 
+def _check_version(path, expected):
+    if not edit._unchanged(expected, os.lstat(path)):
+        raise edit.EditError(tr("La photo a changé pendant l’enregistrement. Elle a été conservée."))
+
+
 def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
     """Traite chaque image. on_file(index, ok) signale chaque fin d'image."""
     if not tool():
@@ -185,6 +190,8 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
         tmp = None
         ok = False
         try:
+            if o.replace:
+                original = os.lstat(src)
             tmp = _tmp_name(folder)
             with edit.magick_paths(src, tmp) as (im_src, im_out):        # « % » dans un chemin : noms sûrs
                 p = job.popen(command(im_src, im_out, o), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
@@ -207,10 +214,13 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                     os.chmod(tmp, os.stat(src).st_mode & 0o7777)
                 except OSError:
                     pass
+                _check_version(src, original)
                 os.replace(tmp, src)                     # remplacement voulu, d'un coup
                 res.created.append(src)
                 _fsync(folder)
             else:
+                if o.replace:
+                    converted = os.lstat(tmp)
                 final = edit._place_new(tmp, dst)
                 res.created.append(final)
                 if o.replace:
@@ -218,6 +228,8 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                     _fsync(folder)
                     os.sync()
                     job.check_cancel()  # le système a pu rester occupé longtemps
+                    _check_version(final, converted)
+                    _check_version(src, original)
                     Gio.File.new_for_path(src).trash(None)
                     res.trashed.append(src)
                 else:
