@@ -69,6 +69,18 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.9" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Pending edits (rotation, crop) are protected everywhere: Home and End keys, slideshow (paused), opening another photo or folder, Move to, Rename (F2) and Ctrl+Q now ask whether to save the changes</li>
+          <li>Annotate: a photo changed since it was opened is no longer overwritten; Open with finds the viewer when Annotate is in front (crash fixed)</li>
+          <li>Symbolic links: a photo reached through a redirected link is no longer edited or exported by mistake; Copy / Move to a link leading back to the source folder no longer creates a duplicate</li>
+          <li>Closing Argos waits for a running Save as</li>
+          <li>Photos and thumbnails changed on disk: the old version is no longer shown</li>
+          <li>Thanks to Codex, official symbolic link tracker</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.8" date="2026-12-21">
       <description>
         <ul>

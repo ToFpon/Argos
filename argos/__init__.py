@@ -2,5 +2,5 @@
 
 APP_ID = "io.github.argos.Argos"
 APP_NAME = "Argos"
-VERSION = "0.4.8"
+VERSION = "0.4.9"
 __version__ = VERSION

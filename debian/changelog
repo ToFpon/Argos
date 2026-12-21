@@ -1,3 +1,22 @@
+argos-viewer (0.4.9~noble1) noble; urgency=medium
+
+  * Retouches en attente (rotation, recadrage) protégées partout : touches
+    Début et Fin, diaporama mis en pause, ouverture d'une autre photo ou
+    d'un dossier, Déplacer vers, Renommer (F2) et Ctrl+Q posent la
+    question « Enregistrer les modifications ? ».
+  * Annoter : une photo modifiée depuis l'ouverture n'est plus écrasée ;
+    « Ouvrir avec » retrouve la visionneuse quand Annoter est au premier
+    plan (plantage corrigé).
+  * Liens symboliques : une photo visée par un lien redirigé n'est plus
+    retouchée ni exportée par erreur ; Copier / Déplacer vers un lien qui
+    mène au dossier de départ ne crée plus de doublon.
+  * Fermer Argos attend la fin d'un « Enregistrer sous » en cours.
+  * Photos et miniatures modifiées sur le disque : plus d'ancienne version
+    affichée.
+  * Merci à Codex, traqueur officiel de liens symboliques.
+
+ -- Tof <nourpon@gmail.com>  Mon, 21 Dec 2026 16:50:01 +0000
+
 argos-viewer (0.4.8~noble1) noble; urgency=medium
 
   * Convertir / redimensionner en remplaçant : une photo modifiée pendant
