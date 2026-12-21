@@ -55,6 +55,7 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   le dossier, fsync, puis `os.replace` (remplacer, droits gardés) ou nom libre « x (2).jpg » par lien dur (repli
   renommage sur FAT). `backup` / `restore` : original copié dans ~/.cache/argos/undo pour le « Annuler » du toast,
   balayé après un jour (`sweep_backups`, au démarrage).
+  Synchroniser la copie d’annulation avant tout remplacement. En cas d’erreur de copie ou de synchronisation, retirer le fichier incomplet et propager l’erreur (tests/test_backup.py).
   Ctrl+S sur l’original : `Undo.original` relève la photo avant la sauvegarde. Dans `_publish`, vérifier
   cette version juste avant le remplacement après rotation, recadrage ou annotation (test_save_conflict).
   Une suppression entre-temps doit aussi échouer, sans recréer la photo.
