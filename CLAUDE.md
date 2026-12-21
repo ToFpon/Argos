@@ -304,6 +304,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   ignorés pendant l'écriture ; échec : on reste sur la photo, retouches gardées.
   Choisir l’original dans « Enregistrer sous », même via un lien, reprend le verrou de Ctrl+S et sa copie
   d’annulation. Le paramètre force conserve le réencodage sans retouche (test_save_as_original).
+  Pour les copies, compter séparément les exports afin de garder la navigation libre. La fermeture attend
+  leur fin puis reprend les contrôles habituels. Une erreur annule la demande de fermeture (test_save_as_original).
 - Si ImageMagick dépasse 300 s, `edit.apply` traduit `TimeoutExpired` en `EditError` : sinon le fil de sauvegarde
   finit sans avertir la fenêtre et `_saving` reste vrai. Voir `SaveTimeoutTest` dans test_audit.
 - settings.json en `ensure_ascii` : un dernier dossier au nom non UTF-8 bloquait tout enregistrement des réglages.
