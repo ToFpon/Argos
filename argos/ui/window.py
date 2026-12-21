@@ -1116,7 +1116,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
             return
         self.loader.forget(target)
         forget_everywhere(target)
-        self._reload_current()
+        self._reload_if_shown(target)
 
     def _saved(self, src: str, target: str, undo: Optional[edit.Undo], after=None):
         self.loader.forget(target)
@@ -1144,6 +1144,10 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         if undo:
             toast(self, tr("« {0} » annotée").format(shown(os.path.basename(target))), tr("Annuler"),
                   lambda: self._undo_saved(target, undo), 8)
+        self._reload_if_shown(target)
+
+    def _reload_if_shown(self, target: str):
+        """Le toast peut survivre au changement de photo. Ne pas effacer les retouches de la suivante."""
         if 0 <= self.index < len(self.images) and \
                 os.path.realpath(self.images[self.index].path) == os.path.realpath(target):
             self._reload_current()
