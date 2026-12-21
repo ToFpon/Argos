@@ -15,23 +15,23 @@ msgstr ""
 msgid "Visionneuse de photos simple et rapide"
 msgstr ""
 
-#: argos/backend/edit.py:139
-msgid "ImageMagick a dépassé le délai de cinq minutes."
-msgstr ""
-
-#: argos/backend/edit.py:266 argos/backend/imagetools.py:173
-msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
-msgstr ""
-
-#: argos/backend/edit.py:331
+#: argos/backend/edit.py:333
 msgid "La photo a changé depuis son affichage. Elle a été conservée."
 msgstr ""
 
-#: argos/backend/edit.py:341
+#: argos/backend/edit.py:145
+msgid "ImageMagick a dépassé le délai de cinq minutes."
+msgstr ""
+
+#: argos/backend/edit.py:272 argos/backend/imagetools.py:173
+msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
+msgstr ""
+
+#: argos/backend/edit.py:351
 msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
 msgstr ""
 
-#: argos/backend/edit.py:343
+#: argos/backend/edit.py:353
 msgid "La copie de sauvegarde a changé. La photo a été conservée."
 msgstr ""
 
@@ -187,7 +187,7 @@ msgstr ""
 msgid "Ajouter"
 msgstr ""
 
-#: argos/ui/annotate.py:479 argos/ui/window.py:1121 argos/ui/window.py:1219
+#: argos/ui/annotate.py:479 argos/ui/window.py:1121 argos/ui/window.py:1220
 msgid "Enregistrement impossible"
 msgstr ""
 
@@ -263,7 +263,7 @@ msgstr ""
 msgid "Opacité"
 msgstr ""
 
-#: argos/ui/annotate.py:438 argos/ui/window.py:1204
+#: argos/ui/annotate.py:438 argos/ui/window.py:1205
 msgid "Format inconnu"
 msgstr ""
 
@@ -283,7 +283,7 @@ msgstr ""
 msgid "Ne pas enregistrer"
 msgstr ""
 
-#: argos/ui/annotate.py:439 argos/ui/window.py:1205
+#: argos/ui/annotate.py:439 argos/ui/window.py:1206
 msgid "Terminez le nom par l'extension du format voulu : {0}"
 msgstr ""
 
@@ -331,7 +331,7 @@ msgstr ""
 msgid "Renommer"
 msgstr ""
 
-#: argos/ui/filemenu.py:529
+#: argos/ui/filemenu.py:536
 msgid "Si vous supprimez un élément, il sera définitivement perdu."
 msgstr ""
 
@@ -363,7 +363,7 @@ msgstr ""
 msgid "Nom impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:549
+#: argos/ui/filemenu.py:556
 msgid "Impossible de mettre à la corbeille"
 msgstr ""
 
@@ -403,21 +403,21 @@ msgstr ""
 msgid "Copie impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:507
+#: argos/ui/filemenu.py:514
 msgid "Supprimer définitivement « {0} » ?"
 msgstr ""
 
-#: argos/ui/filemenu.py:509
+#: argos/ui/filemenu.py:516
 msgid "Supprimer définitivement l'élément sélectionné ?"
 msgid_plural "Supprimer définitivement les {0} éléments sélectionnés ?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:524
+#: argos/ui/filemenu.py:531
 msgid "Suppression impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:530
+#: argos/ui/filemenu.py:537
 msgid "Supprimer"
 msgstr ""
 
@@ -425,11 +425,11 @@ msgstr ""
 msgid "« {0} » existe déjà"
 msgstr ""
 
-#: argos/ui/filemenu.py:469
+#: argos/ui/filemenu.py:476
 msgid "Renommage impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:551
+#: argos/ui/filemenu.py:558
 msgid "« {0} » mis à la corbeille"
 msgstr ""
 
@@ -453,17 +453,17 @@ msgid_plural "{0} photos copiées dans {1}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:526
+#: argos/ui/filemenu.py:533
 msgid "« {0} » supprimée"
 msgstr ""
 
-#: argos/ui/filemenu.py:553
+#: argos/ui/filemenu.py:560
 msgid "{0} photo mise à la corbeille"
 msgid_plural "{0} photos mises à la corbeille"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:528
+#: argos/ui/filemenu.py:535
 msgid "{0} photo supprimée"
 msgid_plural "{0} photos supprimées"
 msgstr[0] ""
@@ -1163,11 +1163,11 @@ msgstr ""
 msgid "modifiée"
 msgstr ""
 
-#: argos/ui/window.py:1285
+#: argos/ui/window.py:1286
 msgid "{0} sur {1}"
 msgstr ""
 
-#: argos/ui/window.py:1287
+#: argos/ui/window.py:1288
 msgid "{0} sur {1} photo"
 msgid_plural "{0} sur {1} photos"
 msgstr[0] ""

@@ -1190,6 +1190,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
             store.append(f)
         d.set_filters(store)
         rotation, crop = self._edit_params()
+        source_version = self.picture.source_version
 
         def done(dlg, res):
             try:
@@ -1227,7 +1228,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
             def work():
                 try:
                     # le sélecteur a déjà demandé « Remplacer ? » si le nom existait
-                    written = edit.apply(path, target, rotation, crop, replace=True)
+                    written = edit.apply(path, target, rotation, crop, replace=True, source_version=source_version)
                 except Exception as e:  # noqa: BLE001 — ne jamais laisser la fermeture bloquée
                     GLib.idle_add(finished, None, e)
                 else:
