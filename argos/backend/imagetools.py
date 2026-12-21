@@ -174,11 +174,16 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
         raise ToolError(tr("ImageMagick n'est pas installé"))
     res = Result()
     total = len(sources)
+    handled = {}  # chemin réel → résultat du remplacement, y compris si la synchronisation a échoué
     for i, src in enumerate(sources):
         job.check_cancel()
         job.progress(i / total, tr("{0} ({1} sur {2})").format(os.path.basename(src), i + 1, total))
         if o.replace:
             src = os.path.realpath(src)              # lien symbolique : c'est l'image visée qu'on remplace
+            if src in handled:
+                if on_file:
+                    on_file(i, handled[src])
+                continue
         folder = o.dest_dir if (o.dest_dir and not o.replace) else os.path.dirname(src)
         name = output_name(src, o)
         dst = os.path.join(folder, name)
@@ -241,6 +246,8 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                     on_file(i, False)
                 job.check_cancel()
             res.errors.append((src, getattr(e, "strerror", None) or getattr(e, "message", None) or str(e)))
+        if o.replace:
+            handled[src] = ok
         if on_file:
             on_file(i, ok)
     job.progress(1.0)

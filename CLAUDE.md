@@ -92,6 +92,9 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   sans cadre. Arbre : PAS `single_click_activate` (il sélectionnait la ligne sous le pointeur : la sélection
   suivait la souris) — choisir une ligne (`notify::selected-item`) ouvre le dossier, `reveal` sélectionne sans
   rouvrir (`_select` en silence, `_current`) ; un clic déplie aussi la branche (demande de Tof, comme gThumb).
+- Ctrl+E avec remplacement : dans un même lot ne traiter qu’une fois chaque chemin réel (photo et
+  lien symbolique sélectionnés ensemble), en reportant le résultat sur chaque ligne. Les exports sous
+  des noms distincts restent indépendants (`test_replace_alias_only_once`, `test_alias_exports_both_names`).
 - Sélection MULTIPLE dans la grille (demande de Tof) : Gtk.MultiSelection + cadre à la souris (Ctrl / Maj + clic,
   Ctrl+A fournis par GTK) ; `Grid.selected_entries()` (Gtk.BitsetIter : (ok, iter, pos) puis iter.next() → (ok, pos)).
   `FileMenu._targets()` : la sélection de la grille (clic droit hors sélection = elle seule), la photo affichée dans
