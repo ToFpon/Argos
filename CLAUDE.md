@@ -119,6 +119,9 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   de vraies touches xdotool sous openbox). Une fois : « A window is shown after it has been destroyed » puis gel en
   fermant (non reproduit) → fenêtre détruite en idle APRÈS la question, une seule question à la fois (`_close_asked`,
   remis à faux si l'enregistrement échoue ou si « Enregistrer sous » est abandonné).
+  Pendant l’écriture, les formes terminées ne changent plus mais leur liste peut changer. Comparer
+  la liste au rendu envoyé au fil (Ctrl+Z, rétablir, ajout). Une fermeture demandée en cours de sauvegarde
+  attend son retour et laisse la fenêtre ouverte si des changements restent à enregistrer (ui_smoke).
 - Vidéos (demande de Tof, comme gThumb ; fonctionnalité `videos`, active par défaut, grisée sans le module GStreamer de
   GTK — `Gtk.MediaFile.new()` = GtkNoMediaFile) : `folder.VIDEO_EXTS` / `is_video`, `scan(videos=)` (clé du cache des
   dossiers, `_scan_options`[3] ; interrupteur → relecture en direct, `_videos_shown`). Miniatures : module repris

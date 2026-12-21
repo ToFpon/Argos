@@ -446,6 +446,7 @@ class AnnotateWindow(Adw.Window):
         if self._saving:
             return
         surface = self.render(opaque=os.path.splitext(target)[1].lower() != ".png" or not self.has_alpha)
+        rendered = tuple(self.shapes)  # les formes terminées ne sont plus modifiées
         self._saving = True
         src = self.path
 
@@ -456,7 +457,7 @@ class AnnotateWindow(Adw.Window):
                     undo = edit.Undo(os.path.realpath(src))
                 written = edit.write_surface(surface, target, replace=True,
                                              meta_from=src if replace_original else None, undo=undo)
-                GLib.idle_add(lambda: (self._written(written, undo), False)[1])
+                GLib.idle_add(lambda: (self._written(written, undo, rendered), False)[1])
             except (edit.EditError, OSError) as e:
                 if undo:
                     try:
@@ -473,16 +474,21 @@ class AnnotateWindow(Adw.Window):
         self._close_asked = False
         alert(self, tr("Enregistrement impossible"), shown(msg))
 
-    def _written(self, target: str, undo):
+    def _written(self, target: str, undo, rendered):
         self._saving = False
-        self.dirty = False
+        self.dirty = tuple(self.shapes) != rendered
         toast(self.toast_overlay, tr("Image enregistrée : {0}").format(shown(os.path.basename(target))))
         if self.main is not None and hasattr(self.main, "annotation_saved"):
             self.main.annotation_saved(target, undo)
         if self._close_after_save:
-            GLib.idle_add(lambda: (self.destroy(), False)[1])
+            self._close_after_save = self._close_asked = False
+            if not self.dirty:
+                GLib.idle_add(lambda: (self.close(), False)[1])
 
     def _on_close(self, *_):
+        if self._saving:
+            self._close_after_save = True
+            return True
         if not self.dirty:
             return False
         if getattr(self, "_close_asked", False):     # question déjà posée (deuxième clic sur la croix)

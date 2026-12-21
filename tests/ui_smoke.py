@@ -479,13 +479,22 @@ def steps(app):
     aw.dirty = True
     with patch("argos.ui.window.toast") as annotated:
         aw.save()
-        yield lambda: annotated.called and not aw.dirty and open(target, "rb").read() != before
+        # Le rendu est déjà parti dans le fil, le retour GLib attend la prochaine itération.
+        aw.undo()
+        aw.close()
+        yield lambda: annotated.called and not aw._saving
+        yield 100
+        check(aw.get_visible() and not dialogs(app), "Annoter : fermeture différée, nouveau dessin préservé")
+        check(aw.dirty and not aw.shapes, "Annoter : Ctrl+Z pendant l’écriture reste à enregistrer")
         undo_annotation = annotated.call_args.args[3]
     from gi.repository import GdkPixbuf
     pb = GdkPixbuf.Pixbuf.new_from_file(target)
     px = pb.get_pixels()[pb.get_height() // 2 * pb.get_rowstride() + pb.get_width() // 2 * pb.get_n_channels():][:3]
     check(px[0] > 220 and px[1] > 220 and px[2] < 60, "Annoter : photo enregistrée avec le rectangle jaune")
     check(not [f for f in os.listdir(PHOTOS) if f.startswith(".argos-")], "Annoter : aucun fichier caché laissé")
+    aw._write(os.path.join(TMP, "annulation.png"), replace_original=False)
+    yield lambda: not aw._saving
+    check(not aw.dirty, "Annoter : un second enregistrement sans autre changement suffit")
     aw.close()
     yield lambda: aw.get_root() is None or not aw.get_visible()
     undo_annotation()
