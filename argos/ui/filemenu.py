@@ -460,6 +460,13 @@ class FileMenu:
             new = row.get_text()
             if problem(new) or new == old:
                 return
+            if self.stack.get_visible_child_name() == "viewer" and self.picture is not None \
+                    and self.picture.path == path:
+                self.guard(lambda: rename_to(new))
+            else:
+                rename_to(new)
+
+        def rename_to(new):
             target = os.path.join(folder, new)
             try:
                 if taken(new):
