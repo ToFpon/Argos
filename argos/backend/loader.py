@@ -204,6 +204,7 @@ class Loader:
         self._lock = threading.Lock()
         self._wanted: list[str] = []
         self._waiters: dict[str, list[Callable]] = {}
+        self._posted: dict[object, tuple[str, Callable]] = {}
         self._event = threading.Event()
         self._busy: Optional[str] = None
         threading.Thread(target=self._run, daemon=True, name="argos-loader").start()
@@ -220,30 +221,53 @@ class Loader:
             self._cache.pop(path, None)
             if self._busy == path:
                 self._busy = None  # le fil unique écartera le résultat en cours
-                if self._waiters.get(path):
-                    self._wanted.insert(0, path)
+            for token, (name, cb) in list(self._posted.items()):
+                if name == path:
+                    del self._posted[token]
+                    self._waiters.setdefault(path, []).append(cb)
+            if self._waiters.get(path) and path not in self._wanted:
+                self._wanted.insert(0, path)
+                self._event.set()
 
     def clear(self):
         with self._lock:
             self._cache.clear()
             self._wanted.clear()
             self._waiters.clear()
+            self._posted.clear()
             self._busy = None
+
+    def _delivery(self, path, pic, callback):
+        """Sous verrou : inscrire le rappel avant de le confier à GLib, hors verrou."""
+        token = object()
+        self._posted[token] = (path, callback)
+
+        def deliver():
+            with self._lock:
+                item = self._posted.pop(token, None)
+            if item is not None:
+                item[1](pic)
+            return False
+        return deliver
 
     def request(self, path: str, callback: Optional[Callable[[Picture], None]] = None,
                 preload: tuple[str, ...] = ()):
         """Demande la photo (callback dans la boucle GLib), puis les voisines. Remplace les demandes en attente."""
-        pic = self.cached(path)
-        if pic is not None and callback is not None:
-            GLib.idle_add(lambda cb=callback: (cb(pic), False)[1])     # cb lié tout de suite : callback est remis à None
-            callback = None
+        deliver = None
         with self._lock:
-            if callback is not None:
+            pic = self._cache.get(path)
+            if pic is not None:
+                self._cache.move_to_end(path)
+                if callback is not None:
+                    deliver = self._delivery(path, pic, callback)
+            elif callback is not None:
                 self._waiters.setdefault(path, []).append(callback)
             keep = set(preload) | {path}
             self._waiters = {p: cbs for p, cbs in self._waiters.items() if p in keep}
             self._wanted = [p for p in (path,) + tuple(preload) if p not in self._cache and p != self._busy]
         self._event.set()
+        if deliver is not None:
+            GLib.idle_add(deliver)
 
     def _run(self):
         while True:
@@ -263,6 +287,6 @@ class Loader:
                 self._cache.move_to_end(path)
                 while len(self._cache) > CACHE_ITEMS or (len(self._cache) > 1 and _weight(self._cache) > CACHE_BYTES):
                     self._cache.popitem(last=False)          # la plus ancienne ; la dernière lue reste
-                cbs = self._waiters.pop(path, [])
-            for cb in cbs:
-                GLib.idle_add(lambda cb=cb, pic=pic: (cb(pic), False)[1])
+                deliveries = [self._delivery(path, pic, cb) for cb in self._waiters.pop(path, [])]
+            for deliver in deliveries:
+                GLib.idle_add(deliver)
