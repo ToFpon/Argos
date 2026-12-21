@@ -807,6 +807,9 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         self._slideshow_id = 0
         if self.stack.get_visible_child_name() != "viewer" or self._slideshow_paused:
             return False
+        if self._saving or self.view.cropping or self.pending():
+            self.toggle_slideshow_pause()  # conserver la retouche sans ouvrir un dialogue sur minuterie
+            return False
         if self._step_index(1, photos_only=True) is None:      # plus de photo (les vidéos sont sautées)
             self.stop_slideshow()
             toast(self, tr("Fin du diaporama"))

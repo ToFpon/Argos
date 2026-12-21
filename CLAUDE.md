@@ -233,6 +233,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   toutes les `slideshow_delay` s (Préférences → Affichage, 2 à 15 s), Espace / P = pause / reprise, ← → naviguent
   (minuteur relancé), Échap ou sortie du plein écran = arrêt ; fin sans « Revenir au début » (`loop`) : arrêt +
   toast. Depuis la grille : la photo sélectionnée, sinon la première. Testé : ui_smoke (minuteur réduit).
+  Si le minuteur arrive pendant une rotation en attente, un recadrage ou une écriture de l’original,
+  passer en pause. Reprise manuelle par Espace ou P après la retouche (test_slideshow_edit).
   Transition (demande de Tof) : réglage `slideshow_transition` (Préférences → Affichage : glissement par défaut,
   fondu enchaîné, sans) ; diaporama ET navigation à la main (clavier, molette, flèches : demande de Tof) — sens du
   pas posé par `_go` (`_slide_step`), appliqué au `_loaded` de la photo ; une nouvelle photo pendant une transition
