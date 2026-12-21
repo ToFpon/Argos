@@ -178,6 +178,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   identique (`_signature` : chemins, tailles, dates) → modèle gardé tel quel (défilement, vignettes).
 - Avant toute ouverture dans la visionneuse (sélecteur, dossier, « Ouvrir avec »), passer par guard avant
   de toucher au dossier actif ou à la liste provisoire. Annuler conserve la retouche (ui_smoke).
+- Une fenêtre Annoter appartient aussi à Gtk.Application. Pour une ouverture externe, chercher MainWindow
+  parmi les fenêtres et la recréer si seule l’annotation reste ouverte (test_open_window). Ctrl+W garde la fenêtre active.
 - Photo ouverte de l'extérieur (Odysseus, « Ouvrir avec ») : visionneuse TOUT DE SUITE, sans transition, photo lue
   en même temps que le dossier (liste provisoire d'une photo) — vu chez Tof : la grille passait une fraction de
   seconde avant. Grille : nom sous les DOSSIERS seulement (demande de Tof : place pour les photos ; nom dans

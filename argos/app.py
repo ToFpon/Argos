@@ -2,7 +2,7 @@
 
 Instance unique (GApplication). `argos PHOTO` ouvre la photo dans son dossier, `argos DOSSIER` la grille du dossier,
 `argos` seul le dernier dossier ouvert (sinon Images). Chaque ouverture depuis l'extérieur (Nautilus, Odysseus,
-« Ouvrir avec ») réutilise la fenêtre active, comme gThumb.
+« Ouvrir avec ») réutilise la visionneuse, comme gThumb.
 """
 
 from __future__ import annotations
@@ -87,21 +87,21 @@ class ArgosApp(Adw.Application):
             self.add_action(a)
             self.set_accels_for_action(f"app.{name}", accels)
 
-    def _window(self):
-        win = self.get_active_window()
-        if win is None:
-            from .ui.window import MainWindow
-            win = MainWindow(self)
-            from .ui.shortcuts import attach_help
-            attach_help(win)
+    def _window(self, *, activate=False):
+        from .ui.window import MainWindow
+        # Une fenêtre Annoter peut avoir le focus ou être la seule encore ouverte.
+        for win in self.get_windows():
+            if isinstance(win, MainWindow):
+                return win
+        win = MainWindow(self)
+        from .ui.shortcuts import attach_help
+        attach_help(win)
+        if activate:
+            win.open_folder(start_folder())
         return win
 
     def do_activate(self):
-        new = self.get_active_window() is None
-        win = self._window()
-        if new:
-            win.open_folder(start_folder())
-        win.present()
+        self._window(activate=True).present()
 
     def do_open(self, files, n_files, hint):
         paths = [f.get_path() for f in files if f.get_path()]
