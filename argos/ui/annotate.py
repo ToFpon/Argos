@@ -425,14 +425,14 @@ class AnnotateWindow(Adw.Window):
             try:
                 f = dlg.save_finish(res)
             except GLib.Error:
-                self._close_after_save = False
-                self._close_asked = False
-                return
+                f = None
             target = f.get_path() if f is not None else None
             if not target:
+                self._close_after_save = self._close_asked = False
                 return
             ext = os.path.splitext(target)[1].lower()
             if ext != ".png" and not edit.pixbuf_writable(target):
+                self._close_after_save = self._close_asked = False
                 writable = [e for e in edit.PIXBUF_FORMATS if e == "png" or edit.pixbuf_writable("x." + e)]
                 alert(self, tr("Format inconnu"),
                       tr("Terminez le nom par l'extension du format voulu : {0}").format(
