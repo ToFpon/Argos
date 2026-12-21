@@ -292,14 +292,30 @@ def steps(app):
     check("200 × 300" in win.status.get_label(), "dimensions après rotation")
     from argos.backend import edit as _edit
     before = set(os.listdir(_edit.UNDO_DIR)) if os.path.isdir(_edit.UNDO_DIR) else set()
-    win.save()
-    win.save()                 # Ctrl+S deux fois (ou « Enregistrer ? » en changeant de photo) pendant l'écriture
-    yield lambda: dims(path) == (200, 300) and not win.pending()
+    from unittest.mock import patch
+    with patch("argos.ui.window.toast") as saved:
+        win.save()
+        win.save()             # Ctrl+S deux fois pendant l'écriture
+        yield lambda: saved.called and dims(path) == (200, 300) and not win.pending()
+        undo = saved.call_args.args[3]
     yield 600
     check(dims(path) == (200, 300), "enregistrée pivotée, une seule fois (pas de seconde rotation)")
     check(len(set(os.listdir(_edit.UNDO_DIR)) - before) == 1, "un seul enregistrement lancé")
     yield lambda: win.picture is not None and win.picture.width == 200
     check(win.view.rotation == 0 and win.picture.width == 200, "photo relue après l'enregistrement")
+
+    # Le bouton du toast existe encore si une autre photo prend le même nom.
+    rotated = os.path.join(TMP, "rotation.jpg")
+    os.replace(path, rotated)
+    shutil.copyfile(os.path.join(PHOTOS, "photo 2.jpg"), path)
+    with open(path, "rb") as f:
+        replacement = f.read()
+    with patch("argos.ui.window.alert") as warning:
+        undo()
+    with open(path, "rb") as f:
+        check(f.read() == replacement, "Annuler préserve la nouvelle photo")
+    check(warning.called, "Annuler avertit si la photo a changé")
+    os.replace(rotated, path)
 
     # recadrer
     win.start_crop()
@@ -461,8 +477,10 @@ def steps(app):
     shp.points = [(1, 1), (aw.img_w - 1, aw.img_h - 1)]
     aw.shapes.append(shp)
     aw.dirty = True
-    aw.save()
-    yield lambda: not aw.dirty and open(target, "rb").read() != before
+    with patch("argos.ui.window.toast") as annotated:
+        aw.save()
+        yield lambda: annotated.called and not aw.dirty and open(target, "rb").read() != before
+        undo_annotation = annotated.call_args.args[3]
     from gi.repository import GdkPixbuf
     pb = GdkPixbuf.Pixbuf.new_from_file(target)
     px = pb.get_pixels()[pb.get_height() // 2 * pb.get_rowstride() + pb.get_width() // 2 * pb.get_n_channels():][:3]
@@ -470,9 +488,7 @@ def steps(app):
     check(not [f for f in os.listdir(PHOTOS) if f.startswith(".argos-")], "Annoter : aucun fichier caché laissé")
     aw.close()
     yield lambda: aw.get_root() is None or not aw.get_visible()
-    from argos.backend import edit as _edit
-    copies = sorted(os.listdir(_edit.UNDO_DIR), key=lambda f: os.path.getmtime(os.path.join(_edit.UNDO_DIR, f)))
-    _edit.restore(os.path.join(_edit.UNDO_DIR, copies[-1]), target)
+    undo_annotation()
     check(open(target, "rb").read() == before, "Annoter : l'original gardé est remis tel quel")
     feats.set_enabled("annotate", False)
     yield 50

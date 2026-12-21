@@ -102,7 +102,8 @@ def build_args(src: str, rotation: int = 0, crop: Optional[tuple[int, int, int, 
     return args
 
 
-def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = False) -> str:
+def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = False,
+          undo: Optional[Undo] = None) -> str:
     """Écrit le résultat dans `dest` (remplacé seulement si `replace`, sinon nom libre). Renvoie le chemin écrit."""
     cmd = magick_command()
     if cmd is None:
@@ -124,6 +125,8 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
             raise EditError((r.stderr or "").strip().splitlines()[-1] if r.stderr.strip() else "ImageMagick")
         with open(tmp, "rb") as fh:
             os.fsync(fh.fileno())
+            if undo is not None:
+                undo.written = os.fstat(fh.fileno())
         if replace and os.path.exists(dest):
             st = os.stat(dest)
             os.chmod(tmp, st.st_mode & 0o7777)
@@ -201,7 +204,8 @@ def surface_pixbuf(surface):
                                            w, h, w * 3)
 
 
-def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional[str] = None) -> str:
+def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional[str] = None,
+                  undo: Optional[Undo] = None) -> str:
     """Écrit une image cairo dans `dest` comme `apply` : nom caché dans le dossier, fsync, puis remplacement (lien
     symbolique : la photo visée) ou nom libre. PNG par cairo (transparence gardée), autres formats par GdkPixbuf
     (surface opaque attendue). `meta_from` : métadonnées reprises de cette photo. Renvoie le chemin écrit."""
@@ -228,6 +232,8 @@ def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional
             _copy_metadata(meta_from, tmp)
         with open(tmp, "rb") as fh:
             os.fsync(fh.fileno())
+            if undo is not None:
+                undo.written = os.fstat(fh.fileno())
         if replace and os.path.exists(dest):
             os.chmod(tmp, os.stat(dest).st_mode & 0o7777)
             target = dest
@@ -289,10 +295,30 @@ def backup(path: str) -> str:
     return copy
 
 
-def restore(copy: str, path: str):
+class Undo:
+    """Associe la sauvegarde à la version écrite, relevée avant de publier le fichier temporaire."""
+
+    def __init__(self, path: str):
+        self.copy = backup(path)
+        self.written = None
+
+    def restore(self, path: str):
+        restore(self.copy, path, self)
+
+    def check(self, path: str):
+        current = os.lstat(path)
+        saved = self.written
+        if (saved is None or not os.path.samestat(saved, current)
+                or saved.st_size != current.st_size or saved.st_mtime_ns != current.st_mtime_ns):
+            raise OSError(tr("La photo a changé depuis l’enregistrement. Elle a été conservée."))
+
+
+def restore(copy: str, path: str, undo: Optional[Undo] = None):
     """Remet l'original (copie cachée à côté, fsync, échange) puis efface la sauvegarde. Lien symbolique : la photo
     visée est remise, le lien reste."""
     path = os.path.realpath(path)
+    if undo is not None:
+        undo.check(path)
     folder = os.path.dirname(os.path.abspath(path))
     fd, tmp = tempfile.mkstemp(dir=folder, prefix=".argos-", suffix=os.path.splitext(path)[1])
     os.close(fd)
@@ -300,6 +326,8 @@ def restore(copy: str, path: str):
         shutil.copy2(copy, tmp)
         with open(tmp, "rb") as fh:
             os.fsync(fh.fileno())
+        if undo is not None:
+            undo.check(path)  # la copie de l’original a pu prendre du temps
         os.replace(tmp, path)
     finally:
         if os.path.exists(tmp):
