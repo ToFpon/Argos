@@ -398,6 +398,12 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
 
     def open_folder(self, path: str, show: Optional[str] = None):
         """Ouvre un dossier ; `show` = photo à afficher dès qu'il est lu (sinon la grille)."""
+        if self.stack.get_visible_child_name() == "viewer":
+            self.guard(lambda: self._open_folder(path, show))
+        else:
+            self._open_folder(path, show)
+
+    def _open_folder(self, path: str, show: Optional[str]):
         path = os.path.abspath(path)
         if path != self.folder:
             self.loader.clear()

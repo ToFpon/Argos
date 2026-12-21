@@ -251,6 +251,18 @@ def steps(app):
     check(win.viewer_title.get_title() == "photo 2.jpg", "titre = nom de la photo")
     check("2 / 8" in win.status.get_label() and "300 × 200" in win.status.get_label(), "barre d'état")
 
+    # Nouvelle ouverture par le sélecteur ou « Ouvrir avec » pendant une retouche
+    import unittest.mock
+    for target in (os.path.join(PHOTOS, "photo 3.jpg"), PHOTOS):
+        win.rotate(1)
+        with unittest.mock.patch("argos.ui.window.alert") as question:
+            win.open_path(target)
+            if question.called:
+                question.call_args.kwargs["callback"]("cancel")
+        check(question.called and win.index == 1 and win.pending()
+              and win.stack.get_visible_child_name() == "viewer", "ouverture annulée : retouche conservée")
+        win.revert()
+
     # molette = suivante, Ctrl+molette = zoom (signal de la vue)
     win.view.emit("navigate", 1)
     yield lambda: win.picture.path.endswith("photo 3.jpg")
