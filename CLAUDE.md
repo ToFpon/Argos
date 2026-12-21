@@ -59,6 +59,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   Ctrl+S sur l’original : `Undo.original` relève la photo avant la sauvegarde. Dans `_publish`, vérifier
   cette version juste avant le remplacement après rotation, recadrage ou annotation (test_save_conflict).
   Une suppression entre-temps doit aussi échouer, sans recréer la photo.
+  « Enregistrer sous » sans Undo : relever la destination avant encodage, refuser un remplacement si elle a changé.
+  Si le nom libre a été pris, utiliser le suivant pour la retouche comme pour l’annotation (test_save_conflict).
   « Annuler » après rotation, recadrage ou annotation : `edit.Undo` relève le fichier temporaire avant
   remplacement (périphérique, inode, taille et mtime_ns). Vérifier la cible avant et après copie de l’original
   pour ne pas écraser une autre photo arrivée au même chemin ou visée par un lien redirigé. Tests dans

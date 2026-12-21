@@ -110,6 +110,7 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
         raise EditError("ImageMagick")
     if replace and os.path.islink(dest):
         dest = os.path.realpath(dest)             # lien symbolique : c'est la photo visée qu'on remplace, le lien reste
+    expected = _destination(dest, replace, undo)
     folder = os.path.dirname(os.path.abspath(dest)) or "."
     ext = os.path.splitext(dest)[1].lstrip(".").lower()
     quality = _quality(src) if ext in ("jpg", "jpeg", "webp") and os.path.splitext(src)[1].lower() in (
@@ -127,7 +128,7 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
             os.fsync(fh.fileno())
             if undo is not None:
                 undo.written = os.fstat(fh.fileno())
-        target = _publish(tmp, dest, replace, undo)
+        target = _publish(tmp, dest, expected)
         dfd = os.open(folder, os.O_RDONLY)
         try:
             os.fsync(dfd)
@@ -204,6 +205,7 @@ def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional
     (surface opaque attendue). `meta_from` : métadonnées reprises de cette photo. Renvoie le chemin écrit."""
     if replace and os.path.islink(dest):
         dest = os.path.realpath(dest)
+    expected = _destination(dest, replace, undo)
     folder = os.path.dirname(os.path.abspath(dest)) or "."
     ext = os.path.splitext(dest)[1].lower().lstrip(".")
     fmt = PIXBUF_FORMATS.get(ext)
@@ -227,7 +229,7 @@ def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional
             os.fsync(fh.fileno())
             if undo is not None:
                 undo.written = os.fstat(fh.fileno())
-        target = _publish(tmp, dest, replace, undo)
+        target = _publish(tmp, dest, expected)
         dfd = os.open(folder, os.O_RDONLY)
         try:
             os.fsync(dfd)
@@ -245,10 +247,22 @@ def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional
             os.remove(tmp)
 
 
-def _publish(tmp: str, dest: str, replace: bool, undo: Optional[Undo]) -> str:
-    if replace and (undo is not None or os.path.exists(dest)):
+def _destination(dest: str, replace: bool, undo: Optional[Undo]) -> Optional[os.stat_result]:
+    """Version à remplacer avant le rendu, ou None pour chercher un nom libre."""
+    if not replace:
+        return None
+    if undo is not None:
+        return undo.original
+    try:
+        return os.lstat(dest)
+    except FileNotFoundError:
+        return None
+
+
+def _publish(tmp: str, dest: str, expected: Optional[os.stat_result]) -> str:
+    if expected is not None:
         current = os.lstat(dest)
-        if undo is not None and not _unchanged(undo.original, current):
+        if not _unchanged(expected, current):
             raise EditError(tr("La photo a changé pendant l’enregistrement. Elle a été conservée."))
         os.chmod(tmp, current.st_mode & 0o7777)
         os.replace(tmp, dest)
