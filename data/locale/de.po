@@ -1209,3 +1209,6 @@ msgstr "ImageMagick hat das Zeitlimit von fünf Minuten überschritten."
 
 msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
 msgstr "Das Foto wurde seit dem Speichern geändert und deshalb nicht überschrieben."
+
+msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
+msgstr "Das Foto wurde während des Speicherns geändert und deshalb nicht überschrieben."

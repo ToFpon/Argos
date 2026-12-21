@@ -127,14 +127,7 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
             os.fsync(fh.fileno())
             if undo is not None:
                 undo.written = os.fstat(fh.fileno())
-        if replace and os.path.exists(dest):
-            st = os.stat(dest)
-            os.chmod(tmp, st.st_mode & 0o7777)
-            target = dest
-            os.replace(tmp, target)
-        else:
-            target = _place_new(tmp, dest)
-            os.chmod(target, 0o666 & ~_umask())
+        target = _publish(tmp, dest, replace, undo)
         dfd = os.open(folder, os.O_RDONLY)
         try:
             os.fsync(dfd)
@@ -234,13 +227,7 @@ def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional
             os.fsync(fh.fileno())
             if undo is not None:
                 undo.written = os.fstat(fh.fileno())
-        if replace and os.path.exists(dest):
-            os.chmod(tmp, os.stat(dest).st_mode & 0o7777)
-            target = dest
-            os.replace(tmp, target)
-        else:
-            target = _place_new(tmp, dest)
-            os.chmod(target, 0o666 & ~_umask())
+        target = _publish(tmp, dest, replace, undo)
         dfd = os.open(folder, os.O_RDONLY)
         try:
             os.fsync(dfd)
@@ -256,6 +243,19 @@ def write_surface(surface, dest: str, replace: bool = False, meta_from: Optional
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
+
+
+def _publish(tmp: str, dest: str, replace: bool, undo: Optional[Undo]) -> str:
+    if replace and (undo is not None or os.path.exists(dest)):
+        current = os.lstat(dest)
+        if undo is not None and not _unchanged(undo.original, current):
+            raise EditError(tr("La photo a changé pendant l’enregistrement. Elle a été conservée."))
+        os.chmod(tmp, current.st_mode & 0o7777)
+        os.replace(tmp, dest)
+        return dest
+    target = _place_new(tmp, dest)
+    os.chmod(target, 0o666 & ~_umask())
+    return target
 
 
 def _place_new(tmp: str, dest: str) -> str:
@@ -295,10 +295,16 @@ def backup(path: str) -> str:
     return copy
 
 
+def _unchanged(saved, current):
+    return (saved is not None and os.path.samestat(saved, current)
+            and saved.st_size == current.st_size and saved.st_mtime_ns == current.st_mtime_ns)
+
+
 class Undo:
     """Associe la sauvegarde à la version écrite, relevée avant de publier le fichier temporaire."""
 
     def __init__(self, path: str):
+        self.original = os.stat(path)
         self.copy = backup(path)
         self.written = None
 
@@ -306,10 +312,7 @@ class Undo:
         restore(self.copy, path, self)
 
     def check(self, path: str):
-        current = os.lstat(path)
-        saved = self.written
-        if (saved is None or not os.path.samestat(saved, current)
-                or saved.st_size != current.st_size or saved.st_mtime_ns != current.st_mtime_ns):
+        if not _unchanged(self.written, os.lstat(path)):
             raise OSError(tr("La photo a changé depuis l’enregistrement. Elle a été conservée."))
 
 

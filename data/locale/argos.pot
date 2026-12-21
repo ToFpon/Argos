@@ -15,11 +15,15 @@ msgstr ""
 msgid "Visionneuse de photos simple et rapide"
 msgstr ""
 
-#: argos/backend/edit.py:145
+#: argos/backend/edit.py:138
 msgid "ImageMagick a dépassé le délai de cinq minutes."
 msgstr ""
 
-#: argos/backend/edit.py:313
+#: argos/backend/edit.py:252
+msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
+msgstr ""
+
+#: argos/backend/edit.py:316
 msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
 msgstr ""
 
