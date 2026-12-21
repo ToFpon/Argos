@@ -321,6 +321,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   le nom exact dans le dossier seulement si l’inode est identique. `samefile` seul autorisait à renommer
   un lien sur sa cible et à remplacer la photo par un lien en boucle. Deux liens durs présents sous des
   noms distincts restent aussi un conflit (`rename_links` dans ui_smoke).
+  F2 sur la photo affichée : passer par guard après validation du nom car _renamed recharge la photo.
+  Revérifier la disponibilité du nom après une éventuelle sauvegarde (ui_smoke, F2 annulé).
 
 ## Tests
 

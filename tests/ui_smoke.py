@@ -263,6 +263,25 @@ def steps(app):
               and win.stack.get_visible_child_name() == "viewer", "ouverture annulée : retouche conservée")
         win.revert()
 
+    # F2 sur une photo pivotée, puis annulation de la demande d’enregistrement.
+    win.rotate(1)
+    original = win.picture.path
+    win.rename()
+    yield 100
+    rename_dialog = dialogs(app)[0]
+    entry = next(r for r in _rows(rename_dialog) if isinstance(r, Adw.EntryRow))
+    entry.set_text("renommée.jpg")
+    entry.emit("entry-activated")
+    yield 200
+    questions = dialogs(app)
+    check(bool(questions), "F2 demande quoi faire de la rotation")
+    for question in questions:
+        question.close()
+    yield 150
+    check(os.path.isfile(original) and win.picture.path == original and win.pending(),
+          "F2 annulé : nom et rotation conservés")
+    win.revert()
+
     # molette = suivante, Ctrl+molette = zoom (signal de la vue)
     win.view.emit("navigate", 1)
     yield lambda: win.picture.path.endswith("photo 3.jpg")
