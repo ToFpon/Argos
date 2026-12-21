@@ -541,6 +541,37 @@ def steps(app):
     yield lambda: aw.get_root() is None or not aw.get_visible()
     undo_annotation()
     check(open(target, "rb").read() == before, "Annoter : l'original gardé est remis tel quel")
+    # Annoter conserve le dessin si une autre application remplace la photo depuis l'ouverture.
+    source = os.path.join(TMP, "source.jpg")
+    shutil.copyfile(win.images[0].path, source)
+    editor = AnnotateWindow(win, source)
+    editor.present()
+    editor.shapes.append(shp)
+    editor.dirty = True
+    editor.save()
+    yield lambda: not editor._saving
+    editor.undo()
+    editor.save()
+    yield lambda: not editor._saving
+    check(not editor.dirty, "Annoter : deux enregistrements successifs autorisés")
+    editor.redo_one()
+    replacement = os.path.join(TMP, "nouvelle.jpg")
+    shutil.copyfile(win.images[1].path, replacement)
+    os.replace(replacement, source)
+    with open(source, "rb") as f:
+        external = f.read()
+    with patch("argos.ui.annotate.alert") as warning:
+        editor.save()
+        yield lambda: not editor._saving
+    with open(source, "rb") as f:
+        check(f.read() == external, "Annoter : conserver la photo arrivée depuis l’ouverture")
+    check(warning.called and editor.dirty, "Annoter : prévenir et conserver le dessin")
+    export = os.path.join(TMP, "dessin.png")
+    editor._write(export, replace_original=False)
+    yield lambda: not editor._saving
+    check(os.path.isfile(export) and not editor.dirty, "Annoter : export encore possible après conflit")
+    editor.close()
+
     feats.set_enabled("annotate", False)
     yield 50
     check(not win.annotate_button.get_visible() and not win.lookup_action("annotate").get_enabled(),

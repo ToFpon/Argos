@@ -137,6 +137,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   « normale », les pixels sont déjà tournés ; vignette EXIF retirée) ; format que GdkPixbuf n'écrit pas (GIF, HEIC,
   AVIF, SVG ; WebP sans webp-pixbuf-loader) → « Enregistrer sous » « nom (annotée).png ». Testé : `test_annotate`,
   étape « Annoter » d'ui_smoke ; capture `tools/screenshot.py … --annotate` (site/img/annotate.png, Mount Everest).
+  Avant décodage, relever la version du fichier. Comparer à Undo.original avant de réécrire la photo,
+  puis retenir Undo.written après réussite. En cas de conflit, garder le dessin exportable (ui_smoke).
   Si le sélecteur ne renvoie aucun chemin local ou si le format de sortie est refusé, réarmer aussi
   la question de fermeture : aucune écriture ne viendra le faire (`test_annotation_close`).
   Retours de l'utilisateur allemand (0.4.0), corrigés aussi dans Odysseus : Ctrl+Z sans effet tant que le curseur était
