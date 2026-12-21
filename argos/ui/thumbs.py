@@ -73,8 +73,13 @@ class ThumbLoader:
     def forget(self, path: str):
         with self._lock:
             self._tex.pop(path, None)
-            self._active.pop(path, None)
-            self._queue.pop(path, None)
+            # Le moniteur peut signaler une écriture juste après get(). Garder les
+            # demandes en file à leur place et relancer celles déjà en fabrication.
+            active = self._active.pop(path, None)
+            if active is not None and active[1]:
+                mtime, callbacks = active
+                self._queue[path] = (mtime, callbacks)  # nouvel objet : l'ancien résultat sera écarté
+                self._cv.notify()
 
     def _run(self):
         while True:

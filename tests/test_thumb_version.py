@@ -62,3 +62,30 @@ class ThumbVersionTest(unittest.TestCase):
         self.results.get(timeout=5)
         self.reader.get("photo", 10, self.results.put)
         self.assertEqual(self.results.get(timeout=5), "nouvelle")
+
+    def test_forget_preserves_waiters(self):
+        for active in (False, True):
+            with self.subTest(active=active):
+                started, resume = threading.Event(), threading.Event()
+                got = []
+
+                def make(path, stamp):
+                    if not started.is_set():
+                        started.set()
+                        resume.wait(5)
+                        return "ancienne"
+                    return path
+
+                self.reader._make = make
+                path = "active.svg" if active else "nouvelle.svg"
+                if not active:
+                    self.reader.get("bloque", 1, lambda tex: None)
+                    self.assertTrue(started.wait(5))
+                self.reader.get(path, 1, got.append)
+                self.assertTrue(started.wait(5))
+                self.reader.forget(path)
+                self.reader.forget(path)  # CHANGED puis CHANGES_DONE_HINT
+                self.reader.get("fin-" + path, 1, self.results.put)
+                resume.set()
+                self.assertEqual(self.results.get(timeout=5), "fin-" + path)
+                self.assertEqual(got, [path])
