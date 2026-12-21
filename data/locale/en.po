@@ -1201,3 +1201,6 @@ msgstr "“{0}” selected ({1})"
 
 msgid "ImageMagick a dépassé le délai de cinq minutes."
 msgstr "ImageMagick exceeded the five-minute time limit."
+
+msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
+msgstr "The photo has changed since it was saved. It has been left untouched."

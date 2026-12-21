@@ -17,7 +17,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 
 from .. import APP_NAME, features  # noqa: E402
-from ..backend import folder as fold  # noqa: E402
+from ..backend import edit, folder as fold  # noqa: E402
 from ..backend.loader import Loader, Picture  # noqa: E402
 from ..i18n import LANGUAGE, decimal, ntr, tr  # noqa: E402
 from ..settings import settings  # noqa: E402
@@ -1088,11 +1088,10 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
             self._after_save.append(after)
 
         def work():
-            from ..backend import edit
             try:
-                copy = edit.backup(path)
-                edit.apply(path, path, rotation, crop, replace=True)
-                GLib.idle_add(lambda: (self._saved(path, path, copy), False)[1])
+                undo = edit.Undo(path)
+                edit.apply(path, path, rotation, crop, replace=True, undo=undo)
+                GLib.idle_add(lambda: (self._saved(path, path, undo), False)[1])
             except (edit.EditError, OSError) as e:
                 msg = str(e)
                 GLib.idle_add(lambda: (self._save_failed(msg), False)[1])
@@ -1109,21 +1108,22 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         self._save_done(False)              # photo pas enregistrée : on ne la quitte pas, les retouches restent
         alert(self, tr("Enregistrement impossible"), shown(msg))
 
-    def _saved(self, src: str, target: str, copy: Optional[str], after=None):
+    def _undo_saved(self, target: str, undo: edit.Undo):
+        try:
+            undo.restore(target)
+        except OSError as e:
+            alert(self, tr("Impossible d'annuler"), shown(e.strerror or str(e)))
+            return
         self.loader.forget(target)
         forget_everywhere(target)
-        if copy:
-            def undo():
-                from ..backend import edit
-                try:
-                    edit.restore(copy, target)
-                except OSError as e:
-                    alert(self, tr("Impossible d'annuler"), shown(e.strerror or str(e)))
-                    return
-                self.loader.forget(target)
-                forget_everywhere(target)
-                self._reload_current()
-            toast(self, tr("« {0} » enregistrée").format(shown(os.path.basename(target))), tr("Annuler"), undo, 8)
+        self._reload_current()
+
+    def _saved(self, src: str, target: str, undo: Optional[edit.Undo], after=None):
+        self.loader.forget(target)
+        forget_everywhere(target)
+        if undo:
+            toast(self, tr("« {0} » enregistrée").format(shown(os.path.basename(target))), tr("Annuler"),
+                  lambda: self._undo_saved(target, undo), 8)
         else:
             toast(self, tr("Enregistrée sous « {0} »").format(shown(os.path.basename(target))))
         if src == target:
@@ -1136,23 +1136,14 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         if after is not None:
             after()
 
-    def annotation_saved(self, target: str, copy: Optional[str]):
+    def annotation_saved(self, target: str, undo: Optional[edit.Undo]):
         """Image annotée enregistrée (fenêtre d'annotation) : caches oubliés, photo affichée relue ; photo remplacée
         → « Annuler » remet l'original. Un nouveau fichier arrive dans la grille par la surveillance du dossier."""
         self.loader.forget(target)
         forget_everywhere(target)
-        if copy:
-            def undo():
-                from ..backend import edit
-                try:
-                    edit.restore(copy, target)
-                except OSError as e:
-                    alert(self, tr("Impossible d'annuler"), shown(e.strerror or str(e)))
-                    return
-                self.loader.forget(target)
-                forget_everywhere(target)
-                self._reload_current()
-            toast(self, tr("« {0} » annotée").format(shown(os.path.basename(target))), tr("Annuler"), undo, 8)
+        if undo:
+            toast(self, tr("« {0} » annotée").format(shown(os.path.basename(target))), tr("Annuler"),
+                  lambda: self._undo_saved(target, undo), 8)
         if 0 <= self.index < len(self.images) and \
                 os.path.realpath(self.images[self.index].path) == os.path.realpath(target):
             self._reload_current()
@@ -1166,7 +1157,6 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
     def save_as(self):
         if not self.editable():
             return
-        from ..backend import edit
         path = self.picture.path
         stem, ext = os.path.splitext(os.path.basename(path))
         d = Gtk.FileDialog(title=tr("Enregistrer sous"), modal=True,

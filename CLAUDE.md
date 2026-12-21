@@ -55,6 +55,10 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   le dossier, fsync, puis `os.replace` (remplacer, droits gardés) ou nom libre « x (2).jpg » par lien dur (repli
   renommage sur FAT). `backup` / `restore` : original copié dans ~/.cache/argos/undo pour le « Annuler » du toast,
   balayé après un jour (`sweep_backups`, au démarrage).
+  « Annuler » après rotation, recadrage ou annotation : `edit.Undo` relève le fichier temporaire avant
+  remplacement (périphérique, inode, taille et mtime_ns). Vérifier la cible avant et après copie de l’original
+  pour ne pas écraser une autre photo arrivée au même chemin ou visée par un lien redirigé. Tests dans
+  ui_smoke (rotation) et `test_undo_redirected_link`. La dernière vérification et os.replace restent distincts.
 - `ui/viewer.py` : `ImageView(Gtk.Widget)` dessiné à la main (`append_scaled_texture`, TRILINEAR en réduction,
   NEAREST à partir de 300 %). État : `fit` (ajusté, sans agrandir une petite image), `zoom`, centre `cx / cy`
   (fraction de l'image), `rotation` (quarts de tour d'affichage), `crop` en attente. `set_zoom(z, at)` garde le

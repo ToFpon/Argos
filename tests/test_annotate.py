@@ -79,6 +79,31 @@ class WriteSurfaceTest(unittest.TestCase):
         self.assertTrue(os.path.islink(link))
         self.assertEqual(pixel(real, 1, 1)[0], (0, 0, 255))
 
+    def test_undo_redirected_link(self):
+        from unittest.mock import patch
+
+        real = os.path.join(self.d, "photo.png")
+        link = os.path.join(self.d, "lien.png")
+        other = os.path.join(self.d, "autre.png")
+        edit.write_surface(surface(rgb=(0, 1, 0)), real)
+        os.symlink(real, link)
+        with patch.object(edit, "UNDO_DIR", self.d):
+            undo = edit.Undo(link)
+        edit.write_surface(surface(), link, replace=True, undo=undo)
+        shutil.copy2(real, other)  # même date et même taille, autre fichier
+        os.unlink(link)
+        os.symlink(other, link)
+        with self.assertRaises(OSError):
+            undo.restore(link)
+        self.assertEqual(pixel(other, 1, 1)[0], (0, 0, 255))
+        self.assertTrue(os.path.isfile(undo.copy))
+        os.unlink(link)
+        os.symlink(real, link)
+        undo.restore(link)
+        self.assertTrue(os.path.islink(link))
+        self.assertEqual(pixel(real, 1, 1)[0], (0, 255, 0))
+        self.assertFalse(os.path.exists(undo.copy))
+
     def test_unwritable_format_refused(self):
         with self.assertRaises(edit.EditError):
             edit.write_surface(surface(), os.path.join(self.d, "x.gif"))

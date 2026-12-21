@@ -450,17 +450,17 @@ class AnnotateWindow(Adw.Window):
         src = self.path
 
         def work():
-            copy = None
+            undo = None
             try:
                 if replace_original:
-                    copy = edit.backup(os.path.realpath(src))
+                    undo = edit.Undo(os.path.realpath(src))
                 written = edit.write_surface(surface, target, replace=True,
-                                             meta_from=src if replace_original else None)
-                GLib.idle_add(lambda: (self._written(written, copy), False)[1])
+                                             meta_from=src if replace_original else None, undo=undo)
+                GLib.idle_add(lambda: (self._written(written, undo), False)[1])
             except (edit.EditError, OSError) as e:
-                if copy:
+                if undo:
                     try:
-                        os.remove(copy)
+                        os.remove(undo.copy)
                     except OSError:
                         pass
                 msg = str(e)
@@ -473,12 +473,12 @@ class AnnotateWindow(Adw.Window):
         self._close_asked = False
         alert(self, tr("Enregistrement impossible"), shown(msg))
 
-    def _written(self, target: str, copy):
+    def _written(self, target: str, undo):
         self._saving = False
         self.dirty = False
         toast(self.toast_overlay, tr("Image enregistrée : {0}").format(shown(os.path.basename(target))))
         if self.main is not None and hasattr(self.main, "annotation_saved"):
-            self.main.annotation_saved(target, copy)
+            self.main.annotation_saved(target, undo)
         if self._close_after_save:
             GLib.idle_add(lambda: (self.destroy(), False)[1])
 
