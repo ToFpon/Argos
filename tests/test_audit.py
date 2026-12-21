@@ -73,5 +73,21 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(Settings(s.path)["last_folder"], weird)
 
 
+class SaveTimeoutTest(unittest.TestCase):
+    def test_timeout_preserves_original(self):
+        from pathlib import Path
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as folder:
+            original = Path(folder, "photo.png")
+            original.write_bytes(b"original")
+            with patch.object(edit, "magick_command", return_value=["convert"]), \
+                    patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired("convert", 300)):
+                with self.assertRaises(edit.EditError):
+                    edit.apply(str(original), str(original), rotation=1, replace=True)
+            self.assertEqual(original.read_bytes(), b"original")
+            self.assertEqual(list(original.parent.iterdir()), [original])
+
+
 if __name__ == "__main__":
     unittest.main()
