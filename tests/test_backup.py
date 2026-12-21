@@ -38,3 +38,32 @@ class BackupTest(unittest.TestCase):
             edit.Undo(self.photo)
         self.assertEqual(list(self.cache.iterdir()), [])
         self.assertEqual(self.photo.read_bytes(), b"original")
+
+    def test_damaged_backup(self):
+        undo = edit.Undo(str(self.photo))
+        self.photo.write_bytes(b"retouche")
+        undo.written = self.photo.stat()
+        Path(undo.copy).write_bytes(b"ori")
+        with self.assertRaises(OSError):
+            undo.restore(str(self.photo))
+        self.assertEqual(self.photo.read_bytes(), b"retouche")
+        self.assertTrue(Path(undo.copy).exists())
+
+    def test_backup_replaced_during_restore(self):
+        undo = edit.Undo(str(self.photo))
+        self.photo.write_bytes(b"retouche")
+        undo.written = self.photo.stat()
+        other = self.photo.with_name("autre")
+        other.write_bytes(b"nouvelle")
+        os.utime(other, ns=(other.stat().st_atime_ns, os.stat(undo.copy).st_mtime_ns))
+        sync = os.fsync
+
+        def swap(fd):
+            sync(fd)
+            os.replace(other, undo.copy)
+
+        with patch.object(os, "fsync", swap), self.assertRaises(OSError):
+            undo.restore(str(self.photo))
+        self.assertEqual(self.photo.read_bytes(), b"retouche")
+        self.assertEqual(Path(undo.copy).read_bytes(), b"nouvelle")
+        self.assertFalse(list(self.photo.parent.glob(".argos-*")))

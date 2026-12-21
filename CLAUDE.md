@@ -63,6 +63,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   remplacement (périphérique, inode, taille et mtime_ns). Vérifier la cible avant et après copie de l’original
   pour ne pas écraser une autre photo arrivée au même chemin ou visée par un lien redirigé. Tests dans
   ui_smoke (rotation) et `test_undo_redirected_link`. La dernière vérification et os.replace restent distincts.
+  Vérifier aussi la copie de secours avant et après lecture. Une copie tronquée ou remplacée doit bloquer
+  « Annuler » sans écraser la retouche ni supprimer le fichier arrivé dans le cache (tests/test_backup.py).
 - `ui/viewer.py` : `ImageView(Gtk.Widget)` dessiné à la main (`append_scaled_texture`, TRILINEAR en réduction,
   NEAREST à partir de 300 %). État : `fit` (ajusté, sans agrandir une petite image), `zoom`, centre `cx / cy`
   (fraction de l'image), `rotation` (quarts de tour d'affichage), `crop` en attente. `set_zoom(z, at)` garde le

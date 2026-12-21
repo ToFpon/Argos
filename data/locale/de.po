@@ -1212,3 +1212,7 @@ msgstr "Das Foto wurde seit dem Speichern geändert und deshalb nicht überschri
 
 msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
 msgstr "Das Foto wurde während des Speicherns geändert und deshalb nicht überschrieben."
+
+#: argos/backend/edit.py:327
+msgid "La copie de sauvegarde a changé. La photo a été conservée."
+msgstr "Die Sicherungskopie hat sich geändert. Das Foto wurde beibehalten."
