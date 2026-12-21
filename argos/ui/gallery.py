@@ -188,7 +188,7 @@ class _Cell(Gtk.Box):
         path = entry.path
 
         def done(result):
-            if self.path != path:
+            if self.path != path or self._cb is not done:
                 return
             if result is None:
                 self.picture.set_visible(False)

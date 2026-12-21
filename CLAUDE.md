@@ -51,6 +51,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   échecs dans fail/argos-0.1). `ui/thumbs.py` : trois fils, demandes servies DANS L'ORDRE (GTK lie les cases
   de haut en bas ; retour de Tof : en « dernière d'abord », la grille se remplissait du BAS vers le haut, troublant ;
   `test_thumb_order`), redemandée = garde sa place, case recyclée = demande abandonnée, 600 textures gardées.
+  Associer les textures en mémoire à la date demandée. Une date différente remplace le travail en gardant
+  la place FIFO. Un ancien fil ne peut plus remettre une miniature oubliée (test_thumb_version).
 - `backend/edit.py` : ImageMagick (`magick` sinon `convert`) — `[0]` + `-auto-orient` d'abord (ce qu'on voit est
   ce qu'on enregistre), `-rotate`, `-crop LxH+X+Y +repage` (coordonnées de l'image TOURNÉE), qualité JPEG / WebP
   de l'original (`identify %Q`, sinon 92), fond blanc pour JPEG / BMP. Sortie sous un nom caché `.argos-*` dans

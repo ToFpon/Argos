@@ -34,8 +34,9 @@ KEEP = 600                           # textures gardées en mémoire (≈ 600 ×
 class ThumbLoader:
     def __init__(self, pixels: int = 256):
         self.pixels = pixels
-        self._tex: "OrderedDict[str, Gdk.Texture | None]" = OrderedDict()
+        self._tex: "OrderedDict[str, tuple[float, object]]" = OrderedDict()
         self._queue: "OrderedDict[str, tuple[float, list[Callable]]]" = OrderedDict()
+        self._active: dict[str, tuple[float, list[Callable]]] = {}
         self._lock = threading.Lock()
         self._cv = threading.Condition(self._lock)
         for i in range(WORKERS):
@@ -44,39 +45,51 @@ class ThumbLoader:
     def get(self, path: str, mtime: float, callback: Callable[[object], None]):
         """Texture de la miniature (None si impossible) : tout de suite si connue, sinon plus tard par callback."""
         with self._lock:
-            if path in self._tex:
+            cached = self._tex.get(path)
+            if cached is not None and cached[0] == mtime:
                 self._tex.move_to_end(path)
-                tex = self._tex[path]
-                GLib.idle_add(lambda: (callback(tex), False)[1])
+                GLib.idle_add(lambda: (callback(cached[1]), False)[1])
                 return
-            item = self._queue.get(path)
-            if item is not None:                        # déjà demandée : garde sa place dans la file
+            self._tex.pop(path, None)
+            item = self._queue.get(path) or self._active.get(path)
+            if item is not None and item[0] == mtime:
                 item[1].append(callback)
-            else:
-                self._queue[path] = (mtime, [callback])  # en fin de file (FIFO)
+                return
+            # Réaffecter la clé garde sa position FIFO. Un ancien travail en cours sera ignoré.
+            self._active.pop(path, None)
+            callbacks = item[1] if item is not None else []
+            callbacks.append(callback)
+            self._queue[path] = (mtime, callbacks)
             self._cv.notify()
 
     def cancel(self, path: str, callback: Callable):
         with self._lock:
-            item = self._queue.get(path)
+            item = self._queue.get(path) or self._active.get(path)
             if item is not None and callback in item[1]:
                 item[1].remove(callback)
                 if not item[1]:
-                    del self._queue[path]
+                    self._queue.pop(path, None)
 
     def forget(self, path: str):
         with self._lock:
             self._tex.pop(path, None)
+            self._active.pop(path, None)
+            self._queue.pop(path, None)
 
     def _run(self):
         while True:
             with self._cv:
                 while not self._queue:
                     self._cv.wait()
-                path, (mtime, cbs) = self._queue.popitem(last=False)
+                path, item = self._queue.popitem(last=False)
+                self._active[path] = item
+                mtime, cbs = item
             tex = self._make(path, mtime)
             with self._lock:
-                self._tex[path] = tex
+                if self._active.get(path) is not item:
+                    continue
+                del self._active[path]
+                self._tex[path] = (mtime, tex)
                 while len(self._tex) > KEEP:
                     self._tex.popitem(last=False)
             for cb in cbs:          # tex LIÉ tout de suite : sinon la miniature suivante du fil arrivait à sa place
