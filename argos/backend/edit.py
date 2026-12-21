@@ -15,6 +15,8 @@ import subprocess
 import tempfile
 from typing import Optional
 
+from ..i18n import tr
+
 # Formats d'enregistrement proposés : extension → nom affiché
 SAVE_FORMATS = {
     "jpg": "JPEG", "png": "PNG", "webp": "WebP", "tif": "TIFF", "bmp": "BMP", "gif": "GIF",
@@ -136,6 +138,8 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
         finally:
             os.close(dfd)
         return target
+    except subprocess.TimeoutExpired as e:
+        raise EditError(tr("ImageMagick a dépassé le délai de cinq minutes.")) from e
     except OSError as e:
         raise EditError(e.strerror or str(e)) from e
     finally:

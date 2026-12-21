@@ -15,6 +15,10 @@ msgstr ""
 msgid "Visionneuse de photos simple et rapide"
 msgstr ""
 
+#: argos/backend/edit.py:142
+msgid "ImageMagick a dépassé le délai de cinq minutes."
+msgstr ""
+
 #: argos/backend/folder.py:119
 msgid "Ko"
 msgstr ""
@@ -167,7 +171,7 @@ msgstr ""
 msgid "Ajouter"
 msgstr ""
 
-#: argos/ui/annotate.py:474 argos/ui/window.py:1106 argos/ui/window.py:1206
+#: argos/ui/annotate.py:474 argos/ui/window.py:1110 argos/ui/window.py:1210
 msgid "Enregistrement impossible"
 msgstr ""
 
@@ -243,7 +247,7 @@ msgstr ""
 msgid "Opacité"
 msgstr ""
 
-#: argos/ui/annotate.py:437 argos/ui/window.py:1194
+#: argos/ui/annotate.py:437 argos/ui/window.py:1198
 msgid "Format inconnu"
 msgstr ""
 
@@ -263,7 +267,7 @@ msgstr ""
 msgid "Ne pas enregistrer"
 msgstr ""
 
-#: argos/ui/annotate.py:438 argos/ui/window.py:1195
+#: argos/ui/annotate.py:438 argos/ui/window.py:1199
 msgid "Terminez le nom par l'extension du format voulu : {0}"
 msgstr ""
 
@@ -955,11 +959,11 @@ msgstr ""
 msgid "Diaporama — Espace : pause, Échap : arrêter"
 msgstr ""
 
-#: argos/ui/window.py:954 argos/ui/window.py:908
+#: argos/ui/window.py:958 argos/ui/window.py:908
 msgid "Lecture impossible"
 msgstr ""
 
-#: argos/ui/window.py:1064
+#: argos/ui/window.py:1068
 msgid "Enregistrer les modifications ?"
 msgstr ""
 
@@ -1043,11 +1047,11 @@ msgstr ""
 msgid "Diaporama repris"
 msgstr ""
 
-#: argos/ui/window.py:955
+#: argos/ui/window.py:959
 msgid "Il manque peut-être un décodeur : sudo apt install gstreamer1.0-libav gstreamer1.0-plugins-bad — ou ouvrez la vidéo avec un autre lecteur (clic droit, Ouvrir avec)."
 msgstr ""
 
-#: argos/ui/window.py:1168
+#: argos/ui/window.py:1172
 msgid "Enregistrer sous"
 msgstr ""
 
@@ -1093,15 +1097,15 @@ msgstr ""
 msgid "Aucune photo pour le diaporama"
 msgstr ""
 
-#: argos/ui/window.py:955
+#: argos/ui/window.py:959
 msgid "Format non pris en charge, ou fichier abîmé."
 msgstr ""
 
-#: argos/ui/window.py:1065
+#: argos/ui/window.py:1069
 msgid "« {0} » a été pivotée ou recadrée."
 msgstr ""
 
-#: argos/ui/window.py:1066
+#: argos/ui/window.py:1070
 msgid "Abandonner"
 msgstr ""
 
@@ -1119,31 +1123,31 @@ msgid_plural "{0} sélectionnées ({1})"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:1122
+#: argos/ui/window.py:1126
 msgid "« {0} » enregistrée"
 msgstr ""
 
-#: argos/ui/window.py:1124
+#: argos/ui/window.py:1128
 msgid "Enregistrée sous « {0} »"
 msgstr ""
 
-#: argos/ui/window.py:1151
+#: argos/ui/window.py:1155
 msgid "« {0} » annotée"
 msgstr ""
 
-#: argos/ui/window.py:1117 argos/ui/window.py:1146
+#: argos/ui/window.py:1121 argos/ui/window.py:1150
 msgid "Impossible d'annuler"
 msgstr ""
 
-#: argos/ui/window.py:1170
+#: argos/ui/window.py:1174
 msgid "modifiée"
 msgstr ""
 
-#: argos/ui/window.py:1252
+#: argos/ui/window.py:1256
 msgid "{0} sur {1}"
 msgstr ""
 
-#: argos/ui/window.py:1254
+#: argos/ui/window.py:1258
 msgid "{0} sur {1} photo"
 msgid_plural "{0} sur {1} photos"
 msgstr[0] ""

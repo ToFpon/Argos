@@ -1198,3 +1198,6 @@ msgstr "“{0}” selected"
 #: argos/ui/window.py:666
 msgid "« {0} » sélectionnée ({1})"
 msgstr "“{0}” selected ({1})"
+
+msgid "ImageMagick a dépassé le délai de cinq minutes."
+msgstr "ImageMagick exceeded the five-minute time limit."

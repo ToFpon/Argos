@@ -254,6 +254,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   l'écriture d'une grosse photo) : `pending()` restait vrai, un second fil appliquait la rotation à la photo DÉJÀ
   pivotée. `MainWindow._saving` : un seul à la fois, les suites attendent (`_after_save`), pivoter / recadrer
   ignorés pendant l'écriture ; échec : on reste sur la photo, retouches gardées.
+- Si ImageMagick dépasse 300 s, `edit.apply` traduit `TimeoutExpired` en `EditError` : sinon le fil de sauvegarde
+  finit sans avertir la fenêtre et `_saving` reste vrai. Voir `SaveTimeoutTest` dans test_audit.
 - settings.json en `ensure_ascii` : un dernier dossier au nom non UTF-8 bloquait tout enregistrement des réglages.
 - Renommer en changeant la seule casse sur une clé FAT / exFAT (« photo.JPG » → « photo.jpg ») : refusé
   (« existe déjà », même fichier) → `samefile` dans `rename`.
