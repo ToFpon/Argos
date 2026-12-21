@@ -174,6 +174,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
 - Cache des dossiers (demande de Tof : revenir sur un dossier rechargeait tout) : `_folder_cache` (30 dossiers,
   clé = chemin, avec les options de tri / cachés) → grille affichée tout de suite, relue en arrière-plan ; relecture
   identique (`_signature` : chemins, tailles, dates) → modèle gardé tel quel (défilement, vignettes).
+- Avant toute ouverture dans la visionneuse (sélecteur, dossier, « Ouvrir avec »), passer par guard avant
+  de toucher au dossier actif ou à la liste provisoire. Annuler conserve la retouche (ui_smoke).
 - Photo ouverte de l'extérieur (Odysseus, « Ouvrir avec ») : visionneuse TOUT DE SUITE, sans transition, photo lue
   en même temps que le dossier (liste provisoire d'une photo) — vu chez Tof : la grille passait une fraction de
   seconde avant. Grille : nom sous les DOSSIERS seulement (demande de Tof : place pour les photos ; nom dans
