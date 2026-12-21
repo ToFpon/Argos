@@ -478,7 +478,7 @@ class AnnotateWindow(Adw.Window):
         self._saving = False
         self.dirty = tuple(self.shapes) != rendered
         toast(self.toast_overlay, tr("Image enregistrée : {0}").format(shown(os.path.basename(target))))
-        if self.main is not None and hasattr(self.main, "annotation_saved"):
+        if self.main is not None and hasattr(self.main, "annotation_saved") and self.main.get_application():
             self.main.annotation_saved(target, undo)
         if self._close_after_save:
             self._close_after_save = self._close_asked = False
