@@ -168,10 +168,21 @@ class EditTest(unittest.TestCase):
         self.assertEqual([n for n in os.listdir(self.d) if n.startswith(".argos-")], [])
 
     def test_sweep(self):
-        copy = edit.backup(self.src)
-        os.utime(copy, (time.time() - 3 * 86400,) * 2)
-        edit.sweep_backups()
-        self.assertFalse(os.path.exists(copy))
+        from unittest.mock import patch
+        with patch.object(edit, "UNDO_DIR", os.path.join(self.d, "undo")):
+            copy = edit.backup(self.src)
+            with patch("time.time", return_value=time.time() + 3 * 86400):
+                edit.sweep_backups()
+            self.assertFalse(os.path.exists(copy))
+
+    def test_sweep_old_photo(self):
+        from unittest.mock import patch
+        os.utime(self.src, (time.time() - 3 * 86400,) * 2)
+        with patch.object(edit, "UNDO_DIR", os.path.join(self.d, "undo")):
+            copy = edit.backup(self.src)
+            edit.sweep_backups()
+            self.assertTrue(os.path.isfile(copy))
+            self.assertEqual(os.stat(copy).st_mtime_ns, os.stat(self.src).st_mtime_ns)
 
 
 if __name__ == "__main__":

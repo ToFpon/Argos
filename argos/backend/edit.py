@@ -368,7 +368,8 @@ def sweep_backups(max_age_s: float = 86400):
     try:
         for name in os.listdir(UNDO_DIR):
             p = os.path.join(UNDO_DIR, name)
-            if time.time() - os.path.getmtime(p) > max_age_s:
+            # Sous Linux, copy2 reprend le mtime de la photo, mais pas le ctime de son inode.
+            if time.time() - os.lstat(p).st_ctime > max_age_s:
                 os.remove(p)
     except OSError:
         pass
