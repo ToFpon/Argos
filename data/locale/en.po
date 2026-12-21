@@ -1215,3 +1215,6 @@ msgstr "The backup has changed. The photo was kept."
 #: argos/ui/annotate.py:461
 msgid "La photo a changé depuis son ouverture. Enregistrez le dessin sous un autre nom."
 msgstr "The photo has changed since you opened it. Save the drawing under a different name."
+
+msgid "La photo a changé depuis son affichage. Elle a été conservée."
+msgstr "The photo has changed since it was displayed. It was left untouched."

@@ -1220,3 +1220,6 @@ msgstr "Die Sicherungskopie hat sich geändert. Das Foto wurde beibehalten."
 #: argos/ui/annotate.py:461
 msgid "La photo a changé depuis son ouverture. Enregistrez le dessin sous un autre nom."
 msgstr "Das Foto wurde seit dem Öffnen geändert. Speichern Sie die Zeichnung unter einem anderen Namen."
+
+msgid "La photo a changé depuis son affichage. Elle a été conservée."
+msgstr "Das Foto wurde seit der Anzeige geändert. Es wurde nicht überschrieben."

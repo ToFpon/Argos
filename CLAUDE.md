@@ -56,6 +56,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   renommage sur FAT). `backup` / `restore` : original copié dans ~/.cache/argos/undo pour le « Annuler » du toast,
   balayé après un jour (`sweep_backups`, au démarrage).
   Synchroniser la copie d’annulation avant tout remplacement. En cas d’erreur de copie ou de synchronisation, retirer le fichier incomplet et propager l’erreur (tests/test_backup.py).
+  Pour une retouche de la visionneuse, comparer aussi la version relevée par loader.load avant décodage
+  à celle du début de la sauvegarde. Un lien redirigé ne doit pas faire pivoter sa nouvelle cible (test_displayed_source).
   Ctrl+S sur l’original : `Undo.original` relève la photo avant la sauvegarde. Dans `_publish`, vérifier
   cette version juste avant le remplacement après rotation, recadrage ou annotation (test_save_conflict).
   Une suppression entre-temps doit aussi échouer, sans recréer la photo.

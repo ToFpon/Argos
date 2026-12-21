@@ -39,6 +39,7 @@ class Picture:
     video: bool = False                 # vidéo : lue par Gtk.Video, pas de texture
     duration: float = 0.0               # secondes (vidéo)
     codecs: tuple = ()                  # (« H.264 », « AAC »…) d'après ffprobe (vidéo)
+    source_version: Optional[os.stat_result] = None
 
 
 VIDEO_CODECS = {"h264": "H.264", "hevc": "HEVC (H.265)", "vp8": "VP8", "vp9": "VP9", "av1": "AV1",
@@ -178,7 +179,8 @@ def load(path: str) -> Picture:
         pb = anim.get_static_image()
         pb = pb.apply_embedded_orientation() or pb
         tex = Gdk.Texture.new_for_pixbuf(pb)
-        return Picture(path, tex, pb.get_width(), pb.get_height(), st.st_size, fmt, mtime=st.st_mtime)
+        return Picture(path, tex, pb.get_width(), pb.get_height(), st.st_size, fmt, mtime=st.st_mtime,
+                       source_version=st)
     except GLib.Error as e:
         from ..i18n import tr
         msg = e.message

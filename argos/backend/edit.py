@@ -325,8 +325,10 @@ def _unchanged(saved, current):
 class Undo:
     """Associe la sauvegarde à la version écrite, relevée avant de publier le fichier temporaire."""
 
-    def __init__(self, path: str):
+    def __init__(self, path: str, expected: Optional[os.stat_result] = None):
         self.original = os.stat(path)
+        if expected is not None and not _unchanged(expected, self.original):
+            raise EditError(tr("La photo a changé depuis son affichage. Elle a été conservée."))
         self.copy = backup(path)
         self.saved_copy = os.lstat(self.copy)
         self.written = None
