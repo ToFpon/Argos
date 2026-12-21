@@ -193,6 +193,25 @@ class ImageToolsTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.d)
 
+    def test_replace_alias_only_once(self):
+        alias = os.path.join(self.d, "lien.jpg")
+        os.symlink(self.a, alias)
+        options = self.it.Options(resize="scale", scale=50, replace=True)
+        marks = []
+        result = self.it.process(self.it.Job(), [alias, self.a], options,
+                                 on_file=lambda i, ok: marks.append((i, ok)))
+        self.assertEqual(dims(self.a), (200, 100))
+        self.assertTrue(os.path.islink(alias))
+        self.assertEqual(result.created, [self.a])
+        self.assertEqual(marks, [(0, True), (1, True)])
+        self.assertEqual(result.errors, [])
+
+    def test_alias_exports_both_names(self):
+        alias = os.path.join(self.d, "lien.jpg")
+        os.symlink(self.a, alias)
+        result = self.it.process(self.it.Job(), [alias, self.a], self.it.Options(fmt="png"))
+        self.assertEqual([os.path.basename(p) for p in result.created], ["lien.png", "a.png"])
+
     def test_unwritable_first_folder(self):
         from unittest.mock import patch
         allocate = self.it._tmp_name
