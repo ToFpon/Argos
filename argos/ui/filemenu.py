@@ -417,7 +417,14 @@ class FileMenu:
             if text == old or not os.path.lexists(target):
                 return False
             try:
-                return not os.path.samefile(target, path)
+                # samefile suit les liens : renommer lien.jpg sur photo.jpg (sa cible)
+                # remplacerait la photo par un lien qui pointe sur lui-même.
+                if not os.path.samestat(os.lstat(target), os.lstat(path)):
+                    return True
+                # Même inode : deux liens durs distincts, ou une seule entrée sur FAT/exFAT ?
+                # Dans le second cas seul l'ancien nom figure dans le dossier.
+                with os.scandir(folder or ".") as entries:
+                    return any(e.name == text for e in entries)
             except OSError:
                 return True
 
