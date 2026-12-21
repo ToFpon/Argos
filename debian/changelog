@@ -1,3 +1,20 @@
+argos-viewer (0.4.8~noble1) noble; urgency=medium
+
+  * Convertir / redimensionner en remplaçant : une photo modifiée pendant
+    la conversion est gardée ; une photo choisie avec son lien n'est
+    plus traitée deux fois.
+  * Enregistrer sous : une photo apparue sous le nom choisi n'est plus
+    écrasée ; choisir l'original lui-même passe par la même protection
+    que Ctrl+S (copie pour « Annuler », jamais deux rotations).
+  * Annuler : la copie de secours est écrite sur le disque et vérifiée
+    avant de servir ; les retouches en attente de la photo suivante sont
+    conservées ; une copie récente n'est plus effacée au démarrage.
+  * Réglages : une taille de fenêtre ou un délai impossible dans
+    settings.json est ignoré (la fenêtre ne s'ouvrait plus).
+  * Merci à Codex pour ces contributions.
+
+ -- Tof <nourpon@gmail.com>  Mon, 21 Dec 2026 13:53:53 +0000
+
 argos-viewer (0.4.7~noble1) noble; urgency=medium
 
   * Photos et retouches mieux protégées : un lien renommé ne remplace plus

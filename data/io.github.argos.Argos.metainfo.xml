@@ -69,6 +69,17 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.8" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Convert / resize with replace: a photo changed during the conversion is kept; a photo selected together with its link is no longer processed twice</li>
+          <li>Save as: a photo that appeared under the chosen name is no longer overwritten; choosing the original itself gets the same protection as Ctrl+S (copy for Undo, never two rotations)</li>
+          <li>Undo: the backup copy is flushed to disk and checked before use; pending edits of the next photo are kept; a recent backup is no longer deleted at startup</li>
+          <li>Settings: an impossible window size or delay in settings.json is ignored (the window no longer opened)</li>
+          <li>Thanks to Codex for these contributions</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.7" date="2026-12-21">
       <description>
         <ul>
