@@ -328,6 +328,7 @@ class Undo:
     def __init__(self, path: str):
         self.original = os.stat(path)
         self.copy = backup(path)
+        self.saved_copy = os.lstat(self.copy)
         self.written = None
 
     def restore(self, path: str):
@@ -336,6 +337,8 @@ class Undo:
     def check(self, path: str):
         if not _unchanged(self.written, os.lstat(path)):
             raise OSError(tr("La photo a changé depuis l’enregistrement. Elle a été conservée."))
+        if not _unchanged(self.saved_copy, os.lstat(self.copy)):
+            raise OSError(tr("La copie de sauvegarde a changé. La photo a été conservée."))
 
 
 def restore(copy: str, path: str, undo: Optional[Undo] = None):

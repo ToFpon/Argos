@@ -1168,3 +1168,7 @@ msgstr ""
 #: argos/ui/window.py:666
 msgid "« {0} » sélectionnée ({1})"
 msgstr ""
+
+#: argos/backend/edit.py:327
+msgid "La copie de sauvegarde a changé. La photo a été conservée."
+msgstr ""
