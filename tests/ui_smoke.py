@@ -133,11 +133,55 @@ def videos_step(win):
     yield lambda: win.picture is not None and win.picture.path == win.images[0].path
 
 
+def rename_links(app):
+    """F2 : un autre nom de la même photo reste une destination occupée."""
+    win = app.get_active_window()
+    folder = tempfile.mkdtemp(dir=TMP)
+    photo = os.path.join(folder, "photo.jpg")
+    shutil.copyfile(os.path.join(PHOTOS, "photo 1.jpg"), photo)
+    alias = os.path.join(folder, "lien.jpg")
+    os.symlink("photo.jpg", alias)
+    saved = win._ctx
+    try:
+        win._ctx = alias
+        win.rename()
+        yield 100
+        dialog = dialogs(app)[0]
+        row = next(r for r in _rows(dialog) if isinstance(r, Adw.EntryRow))
+        row.set_text("photo.jpg")
+        check(not dialog.get_response_enabled("ok"), "renommer un lien sur sa cible : refusé")
+        row.emit("entry-activated")
+        yield 100
+        check(not os.path.islink(photo) and os.path.isfile(photo) and os.path.islink(alias),
+              "Entrée préserve la photo et son lien")
+        dialog.close()
+        yield 250
+        # Autre photo indépendante pour que la première vérification ne masque pas celle-ci.
+        photo = os.path.join(folder, "autre.jpg")
+        shutil.copyfile(os.path.join(PHOTOS, "photo 1.jpg"), photo)
+        os.link(photo, os.path.join(folder, "AUTRE.JPG"))
+        win._ctx = photo
+        win.rename()
+        yield 100
+        dialog = dialogs(app)[0]
+        row = next(r for r in _rows(dialog) if isinstance(r, Adw.EntryRow))
+        row.set_text("AUTRE.JPG")
+        check(not dialog.get_response_enabled("ok"), "renommer sur un autre lien dur : refusé")
+        row.set_text("autre.JPG")
+        check(dialog.get_response_enabled("ok"), "renommer vers un nom libre : autorisé")
+        dialog.close()
+        yield 250
+    finally:
+        win._ctx = saved
+
+
 def steps(app):
     win = app.get_active_window()
     yield lambda: win.browser_stack.get_visible_child_name() == "grid"
     check(len(win.images) == 8 and len(win.dirs) == 1, "dossier lu : 8 photos, 1 sous-dossier")
     check([e.name for e in win.images][:2] == ["photo 1.jpg", "photo 2.jpg"], "ordre naturel")
+
+    yield from rename_links(app)
 
     # arbre des dossiers : déplié jusqu'au dossier affiché, sélectionné
     def tree_selected():

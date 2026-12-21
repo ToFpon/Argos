@@ -256,7 +256,10 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   ignorés pendant l'écriture ; échec : on reste sur la photo, retouches gardées.
 - settings.json en `ensure_ascii` : un dernier dossier au nom non UTF-8 bloquait tout enregistrement des réglages.
 - Renommer en changeant la seule casse sur une clé FAT / exFAT (« photo.JPG » → « photo.jpg ») : refusé
-  (« existe déjà », même fichier) → `samefile` dans `rename`.
+  (« existe déjà », même fichier). Dans `rename`, comparer les `lstat` sans suivre les liens, puis vérifier
+  le nom exact dans le dossier seulement si l’inode est identique. `samefile` seul autorisait à renommer
+  un lien sur sa cible et à remplacer la photo par un lien en boucle. Deux liens durs présents sous des
+  noms distincts restent aussi un conflit (`rename_links` dans ui_smoke).
 
 ## Tests
 
