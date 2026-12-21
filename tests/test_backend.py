@@ -266,3 +266,24 @@ class ImageToolsTest(unittest.TestCase):
         with self.assertRaises(self.it.Cancelled):
             self.it.process(job, [self.a], self.it.Options(fmt="png"))
         self.assertFalse(os.path.exists(os.path.join(self.d, "a.png")))
+
+    def test_cancel_during_sync(self):
+        from unittest.mock import patch
+        job = self.it.Job()
+        before = read(self.a)
+        o = self.it.Options(resize="scale", scale=50, replace=True)
+        with patch.object(self.it, "_fsync", side_effect=lambda path: job.cancel()):
+            with self.assertRaises(self.it.Cancelled):
+                self.it.process(job, [self.a], o)
+        self.assertEqual(read(self.a), before)
+        self.assertFalse(any(n.startswith(".argos-") for n in os.listdir(self.d)))
+
+    def test_cancel_before_trash(self):
+        from unittest.mock import patch
+        job = self.it.Job()
+        with patch.object(os, "sync", side_effect=job.cancel), patch.object(self.it.Gio.File, "new_for_path") as gio:
+            with self.assertRaises(self.it.Cancelled):
+                self.it.process(job, [self.a], self.it.Options(fmt="png", replace=True))
+        gio.return_value.trash.assert_not_called()
+        self.assertTrue(os.path.isfile(self.a))
+        self.assertEqual(dims(os.path.join(self.d, "a.png")), (400, 200))

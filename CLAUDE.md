@@ -94,6 +94,9 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   `FileMenu._targets()` : la sélection de la grille (clic droit hors sélection = elle seule), la photo affichée dans
   la visionneuse ; plusieurs → menu réduit (`_multi_menu` : copier / déplacer vers, corbeille, supprimer) ; Suppr /
   Maj+Suppr marchent dans la grille ; `_removed_many` tient tout à jour ; barre d'état « N sélectionnées (X Mo) ».
+  Ctrl+E : recontrôler l’annulation après la synchronisation du temporaire et après os.sync(), avant
+  la corbeille. Si la conversion est déjà posée, la garder avec l’original (tests test_cancel_during_sync
+  et test_cancel_before_trash dans ImageToolsTest).
 - Outils image d'Odysseus (demande de Tof) : « Convertir / redimensionner… » (Ctrl+E, clic droit sur une ou
   plusieurs photos, menu principal) = `backend/imagetools.py` (copie de `odysseus/backend/images.py` : une passe
   d'ImageMagick, sélecteur `[0]`, `-auto-orient`, sortie cachée puis `edit._place_new`, remplacer = même format

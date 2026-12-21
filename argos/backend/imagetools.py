@@ -201,6 +201,7 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                         "sudo apt install libheif-plugin-libde265")
                 raise OSError(0, text)
             _fsync(tmp)
+            job.check_cancel()
             if o.replace and os.path.abspath(dst) == os.path.abspath(src):
                 try:
                     os.chmod(tmp, os.stat(src).st_mode & 0o7777)
@@ -216,6 +217,7 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                     # autre format : l'original ne part qu'une fois la nouvelle image sur le disque
                     _fsync(folder)
                     os.sync()
+                    job.check_cancel()  # le système a pu rester occupé longtemps
                     Gio.File.new_for_path(src).trash(None)
                     res.trashed.append(src)
                 else:
