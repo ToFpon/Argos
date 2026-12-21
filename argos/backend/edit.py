@@ -103,13 +103,17 @@ def build_args(src: str, rotation: int = 0, crop: Optional[tuple[int, int, int, 
 
 
 def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = False,
-          undo: Optional[Undo] = None) -> str:
+          undo: Optional[Undo] = None, source_version: Optional[os.stat_result] = None) -> str:
     """Écrit le résultat dans `dest` (remplacé seulement si `replace`, sinon nom libre). Renvoie le chemin écrit."""
     cmd = magick_command()
     if cmd is None:
         raise EditError("ImageMagick")
     if replace and os.path.islink(dest):
         dest = os.path.realpath(dest)             # lien symbolique : c'est la photo visée qu'on remplace, le lien reste
+    if undo is not None:
+        source_version = undo.original
+    if source_version is not None:
+        _check_source(source_version, os.stat(src))
     expected = _destination(dest, replace, undo)
     folder = os.path.dirname(os.path.abspath(dest)) or "."
     ext = os.path.splitext(dest)[1].lstrip(".").lower()
@@ -128,6 +132,8 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
             os.fsync(fh.fileno())
             if undo is not None:
                 undo.written = os.fstat(fh.fileno())
+        if source_version is not None:
+            _check_source(source_version, os.stat(src))
         target = _publish(tmp, dest, expected)
         dfd = os.open(folder, os.O_RDONLY)
         try:
@@ -322,13 +328,17 @@ def _unchanged(saved, current):
             and saved.st_size == current.st_size and saved.st_mtime_ns == current.st_mtime_ns)
 
 
+def _check_source(expected, current):
+    if expected is not None and not _unchanged(expected, current):
+        raise EditError(tr("La photo a changé depuis son affichage. Elle a été conservée."))
+
+
 class Undo:
     """Associe la sauvegarde à la version écrite, relevée avant de publier le fichier temporaire."""
 
     def __init__(self, path: str, expected: Optional[os.stat_result] = None):
         self.original = os.stat(path)
-        if expected is not None and not _unchanged(expected, self.original):
-            raise EditError(tr("La photo a changé depuis son affichage. Elle a été conservée."))
+        _check_source(expected, self.original)
         self.copy = backup(path)
         self.saved_copy = os.lstat(self.copy)
         self.written = None

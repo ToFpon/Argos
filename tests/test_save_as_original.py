@@ -66,3 +66,42 @@ class SaveAsOriginalTest(unittest.TestCase):
                     win.close.assert_not_called()
                 else:
                     win.close.assert_called_once()
+
+    @unittest.skipUnless(window.edit.magick_command(), "ImageMagick")
+    def test_export_source_changed(self):
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        from argos.backend import loader
+
+        for during in (False, True):
+            with self.subTest(during=during), tempfile.TemporaryDirectory() as tmp:
+                a, b, link, out = (Path(tmp, name) for name in ("a.png", "b.png", "lien.png", "copie.png"))
+                for photo, color in ((a, "red"), (b, "blue")):
+                    subprocess.run(window.edit.magick_command() + ["-size", "40x20", "xc:" + color, str(photo)],
+                                   check=True)
+                link.symlink_to(a)
+                out.write_bytes(b"destination existante")
+                win = Mock(_saving=False, _exports=0, picture=loader.load(str(link)))
+                self.assertFalse(win.picture.error)
+                win._edit_params.return_value = (1, None)
+                run = subprocess.run
+
+                def redirect(*args, **kwargs):
+                    if during and link.resolve() == a:
+                        link.unlink()
+                        link.symlink_to(b)
+                    return run(*args, **kwargs)
+
+                with patch.object(window.threading, "Thread") as thread, patch.object(window, "alert") as alert, \
+                        patch.object(window.GLib, "idle_add", side_effect=lambda cb, *args: cb(*args)):
+                    self.choose(win, str(out))
+                    if not during:
+                        link.unlink()
+                        link.symlink_to(b)
+                    with patch.object(subprocess, "run", redirect):
+                        thread.call_args.kwargs["target"]()
+                self.assertEqual(out.read_bytes(), b"destination existante")
+                alert.assert_called_once()
+                self.assertFalse(list(Path(tmp).glob(".argos-*")))
+                self.assertEqual(win._exports, 0)

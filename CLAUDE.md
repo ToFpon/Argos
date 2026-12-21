@@ -63,6 +63,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   Une suppression entre-temps doit aussi échouer, sans recréer la photo.
   « Enregistrer sous » sans Undo : relever la destination avant encodage, refuser un remplacement si elle a changé.
   Si le nom libre a été pris, utiliser le suivant pour la retouche comme pour l’annotation (test_save_conflict).
+  Pour un export, retenir aussi la version affichée avant le sélecteur. Vérifier la source avant ImageMagick
+  et avant publication pour ne pas exporter une autre photo (test_export_source_changed).
   Le toast « Annuler » reste actif après navigation. Ne recharger que si la photo restaurée est affichée,
   sinon set_picture efface les retouches de la suivante (tests/ui_smoke.py, deux rotations).
   « Annuler » après rotation, recadrage ou annotation : `edit.Undo` relève le fichier temporaire avant
