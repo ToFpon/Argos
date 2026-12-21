@@ -258,6 +258,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   (choisir « Un dossier choisi » sans dossier ouvre le sélecteur), `app.start_folder` (disparu → Images).
 - `app.py` : instance unique ; `argos PHOTO` → son dossier, photo affichée ; `argos DOSSIER` → grille ; seul →
   `start_folder()` (dernier dossier par défaut, sinon Images). Nom du processus « argos » (prctl, l'icône du Moniteur système en dépend).
+  Ctrl+Q demande la fermeture de chaque fenêtre de la liste initiale. Chacune peut attendre son écriture ou
+  refuser indépendamment (ui_smoke, rotation et annotation). Garder quit() pour les signaux du système.
 
 ## AVIF / HEIC en haute définition (retour de Tof : gros dossiers d'AVIF très lents ; tests `test_heif`)
 

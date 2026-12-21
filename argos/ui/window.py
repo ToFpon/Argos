@@ -1391,7 +1391,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         return False
 
     def _on_close(self, *_):
-        if self.pending() and not getattr(self, "_closing", False):
+        if (self._saving or self.pending()) and not getattr(self, "_closing", False):
             def go():
                 self._closing = True
                 self.close()

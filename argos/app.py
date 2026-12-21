@@ -80,7 +80,7 @@ class ArgosApp(Adw.Application):
             GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig, lambda: (self.quit(), False)[1])
         for name, cb, accels in (("preferences", self._prefs, ["<Control>comma"]),
                                  ("about", self._about, []),
-                                 ("quit", self.quit, ["<Control>q"]),
+                                 ("quit", self._close_all, ["<Control>q"]),
                                  ("close", self._close_window, ["<Control>w"])):
             a = Gio.SimpleAction.new(name, None)
             a.connect("activate", lambda _a, _p, cb=cb: cb())
@@ -111,6 +111,12 @@ class ArgosApp(Adw.Application):
         else:
             win.open_folder(fold.pictures_dir())
         win.present()
+
+    def _close_all(self):
+        # Chaque fenêtre peut refuser la fermeture ou attendre la fin d'une écriture.
+        # GTK quitte automatiquement après la fermeture de la dernière fenêtre.
+        for win in list(self.get_windows()):
+            win.close()
 
     def _close_window(self):
         win = self.get_active_window()

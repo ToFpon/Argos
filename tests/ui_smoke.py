@@ -508,6 +508,17 @@ def steps(app):
     shp.points = [(1, 1), (aw.img_w - 1, aw.img_h - 1)]
     aw.shapes.append(shp)
     aw.dirty = True
+    # Ctrl+Q doit consulter les deux fenêtres, comme leur bouton de fermeture.
+    win.rotate(1)
+    app.activate_action("quit", None)
+    questions = dialogs(app)
+    check(len(questions) == 2, "Ctrl+Q vérifie les retouches et les annotations")
+    for question in questions:
+        question.close()
+    yield 150
+    check(win.pending() and aw.dirty and win.get_visible() and aw.get_visible(),
+          "Ctrl+Q annulé : les deux travaux restent ouverts")
+    win.revert()
     with patch("argos.ui.window.toast") as annotated:
         aw.save()
         # Le rendu est déjà parti dans le fil, le retour GLib attend la prochaine itération.
