@@ -7,11 +7,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: argos/app.py:131
+#: argos/app.py:137
 msgid "Remerciements"
 msgstr ""
 
-#: argos/app.py:128
+#: argos/app.py:134
 msgid "Visionneuse de photos simple et rapide"
 msgstr ""
 
@@ -23,8 +23,12 @@ msgstr ""
 msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
 msgstr ""
 
-#: argos/backend/edit.py:338
+#: argos/backend/edit.py:339
 msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
+msgstr ""
+
+#: argos/backend/edit.py:341
+msgid "La copie de sauvegarde a changé. La photo a été conservée."
 msgstr ""
 
 #: argos/backend/folder.py:119
@@ -163,103 +167,103 @@ msgstr ""
 msgid "Pixelliser (masquer)"
 msgstr ""
 
-#: argos/ui/annotate.py:31 argos/ui/annotate.py:358
+#: argos/ui/annotate.py:31 argos/ui/annotate.py:359
 msgid "Texte"
 msgstr ""
 
-#: argos/ui/annotate.py:361
+#: argos/ui/annotate.py:362
 msgid "Ajouter un texte"
 msgstr ""
 
-#: argos/ui/annotate.py:362 argos/ui/annotate.py:511 argos/ui/common.py:222 argos/ui/filemenu.py:401
+#: argos/ui/annotate.py:363 argos/ui/annotate.py:517 argos/ui/common.py:222 argos/ui/filemenu.py:401
 msgid "Annuler"
 msgstr ""
 
-#: argos/ui/annotate.py:363
+#: argos/ui/annotate.py:364
 msgid "Ajouter"
 msgstr ""
 
-#: argos/ui/annotate.py:475 argos/ui/window.py:1109 argos/ui/window.py:1200
+#: argos/ui/annotate.py:479 argos/ui/window.py:1118 argos/ui/window.py:1219
 msgid "Enregistrement impossible"
 msgstr ""
 
-#: argos/ui/annotate.py:510
+#: argos/ui/annotate.py:516
 msgid "Enregistrer les annotations ?"
 msgstr ""
 
-#: argos/ui/annotate.py:510
+#: argos/ui/annotate.py:516
 msgid "Les modifications seront perdues sinon."
 msgstr ""
 
-#: argos/ui/annotate.py:175
+#: argos/ui/annotate.py:176
 msgid "Annuler (Ctrl+Z)"
 msgstr ""
 
-#: argos/ui/annotate.py:176
+#: argos/ui/annotate.py:177
 msgid "Rétablir (Ctrl+Maj+Z)"
 msgstr ""
 
-#: argos/ui/annotate.py:180 argos/ui/annotate.py:512 argos/ui/image_dialog.py:33 argos/ui/window.py:230
+#: argos/ui/annotate.py:181 argos/ui/annotate.py:518 argos/ui/image_dialog.py:33 argos/ui/window.py:230
 msgid "Enregistrer"
 msgstr ""
 
-#: argos/ui/annotate.py:180
+#: argos/ui/annotate.py:181
 msgid "Ctrl+S"
 msgstr ""
 
-#: argos/ui/annotate.py:183
+#: argos/ui/annotate.py:184
 msgid "Enregistrer sous… (Ctrl+Maj+S)"
 msgstr ""
 
-#: argos/ui/annotate.py:196
+#: argos/ui/annotate.py:197
 msgid "Couleur"
 msgstr ""
 
-#: argos/ui/annotate.py:210
+#: argos/ui/annotate.py:211
 msgid "Formes pleines"
 msgstr ""
 
-#: argos/ui/annotate.py:212
+#: argos/ui/annotate.py:213
 msgid "Police du texte"
 msgstr ""
 
-#: argos/ui/annotate.py:216
+#: argos/ui/annotate.py:217
 msgid "Zoom arrière"
 msgstr ""
 
-#: argos/ui/annotate.py:217
+#: argos/ui/annotate.py:218
 msgid "Zoom avant"
 msgstr ""
 
-#: argos/ui/annotate.py:218 argos/ui/preferences.py:95 argos/ui/shortcuts.py:34
+#: argos/ui/annotate.py:219 argos/ui/preferences.py:95 argos/ui/shortcuts.py:34
 msgid "Ajuster à la fenêtre"
 msgstr ""
 
-#: argos/ui/annotate.py:222 argos/ui/shortcuts.py:35
+#: argos/ui/annotate.py:223 argos/ui/shortcuts.py:35
 msgid "Taille réelle (100 %)"
 msgstr ""
 
-#: argos/ui/annotate.py:420
+#: argos/ui/annotate.py:421
 msgid "Enregistrer l'image"
 msgstr ""
 
-#: argos/ui/annotate.py:159
+#: argos/ui/annotate.py:160
 msgid "Image illisible"
 msgstr ""
 
-#: argos/ui/annotate.py:201
+#: argos/ui/annotate.py:202
 msgid "Épaisseur"
 msgstr ""
 
-#: argos/ui/annotate.py:205
+#: argos/ui/annotate.py:206
 msgid "Opacité"
 msgstr ""
 
-#: argos/ui/annotate.py:437 argos/ui/window.py:1188
+#: argos/ui/annotate.py:438 argos/ui/window.py:1201
 msgid "Format inconnu"
 msgstr ""
 
-#: argos/ui/annotate.py:480
+#: argos/ui/annotate.py:486
 msgid "Image enregistrée : {0}"
 msgstr ""
 
@@ -267,16 +271,20 @@ msgstr ""
 msgid "Annoter — {0}"
 msgstr ""
 
-#: argos/ui/annotate.py:422
+#: argos/ui/annotate.py:423
 msgid "annotée"
 msgstr ""
 
-#: argos/ui/annotate.py:511
+#: argos/ui/annotate.py:517
 msgid "Ne pas enregistrer"
 msgstr ""
 
-#: argos/ui/annotate.py:438 argos/ui/window.py:1189
+#: argos/ui/annotate.py:439 argos/ui/window.py:1202
 msgid "Terminez le nom par l'extension du format voulu : {0}"
+msgstr ""
+
+#: argos/ui/annotate.py:460
+msgid "La photo a changé depuis son ouverture. Enregistrez le dessin sous un autre nom."
 msgstr ""
 
 #: argos/ui/filemenu.py:94 argos/ui/shortcuts.py:38
@@ -885,7 +893,7 @@ msgstr ""
 msgid "Dossier parent"
 msgstr ""
 
-#: argos/ui/shortcuts.py:43 argos/ui/window.py:587
+#: argos/ui/shortcuts.py:43 argos/ui/window.py:593
 msgid "Ouvrir un dossier"
 msgstr ""
 
@@ -963,15 +971,15 @@ msgstr ""
 msgid "Annuler les modifications"
 msgstr ""
 
-#: argos/ui/window.py:799
+#: argos/ui/window.py:805
 msgid "Diaporama — Espace : pause, Échap : arrêter"
 msgstr ""
 
-#: argos/ui/window.py:958 argos/ui/window.py:908
+#: argos/ui/window.py:967 argos/ui/window.py:917
 msgid "Lecture impossible"
 msgstr ""
 
-#: argos/ui/window.py:1068
+#: argos/ui/window.py:1077
 msgid "Enregistrer les modifications ?"
 msgstr ""
 
@@ -987,7 +995,7 @@ msgstr ""
 msgid "Barre latérale (F9)"
 msgstr ""
 
-#: argos/ui/window.py:140 argos/ui/window.py:496
+#: argos/ui/window.py:140 argos/ui/window.py:502
 msgid "Aucune image"
 msgstr ""
 
@@ -1031,35 +1039,35 @@ msgstr ""
 msgid "Recadrer"
 msgstr ""
 
-#: argos/ui/window.py:492
+#: argos/ui/window.py:498
 msgid "Accès impossible"
 msgstr ""
 
-#: argos/ui/window.py:601
+#: argos/ui/window.py:607
 msgid "Ouvrir des photos"
 msgstr ""
 
-#: argos/ui/window.py:602
+#: argos/ui/window.py:608
 msgid "Images"
 msgstr ""
 
-#: argos/ui/window.py:812
+#: argos/ui/window.py:821
 msgid "Fin du diaporama"
 msgstr ""
 
-#: argos/ui/window.py:827
+#: argos/ui/window.py:836
 msgid "Diaporama en pause"
 msgstr ""
 
-#: argos/ui/window.py:830
+#: argos/ui/window.py:839
 msgid "Diaporama repris"
 msgstr ""
 
-#: argos/ui/window.py:959
+#: argos/ui/window.py:968
 msgid "Il manque peut-être un décodeur : sudo apt install gstreamer1.0-libav gstreamer1.0-plugins-bad — ou ouvrez la vidéo avec un autre lecteur (clic droit, Ouvrir avec)."
 msgstr ""
 
-#: argos/ui/window.py:1162
+#: argos/ui/window.py:1175
 msgid "Enregistrer sous"
 msgstr ""
 
@@ -1101,23 +1109,23 @@ msgstr ""
 msgid "Proportions"
 msgstr ""
 
-#: argos/ui/window.py:793
+#: argos/ui/window.py:799
 msgid "Aucune photo pour le diaporama"
 msgstr ""
 
-#: argos/ui/window.py:959
+#: argos/ui/window.py:968
 msgid "Format non pris en charge, ou fichier abîmé."
 msgstr ""
 
-#: argos/ui/window.py:1069
+#: argos/ui/window.py:1078
 msgid "« {0} » a été pivotée ou recadrée."
 msgstr ""
 
-#: argos/ui/window.py:1070
+#: argos/ui/window.py:1079
 msgid "Abandonner"
 msgstr ""
 
-#: argos/ui/window.py:1115
+#: argos/ui/window.py:1124
 msgid "Impossible d'annuler"
 msgstr ""
 
@@ -1129,46 +1137,42 @@ msgstr ""
 msgid "Photo suivante"
 msgstr ""
 
-#: argos/ui/window.py:661
+#: argos/ui/window.py:667
 msgid "{0} sélectionnée ({1})"
 msgid_plural "{0} sélectionnées ({1})"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:1125
+#: argos/ui/window.py:1134
 msgid "« {0} » enregistrée"
 msgstr ""
 
-#: argos/ui/window.py:1128
+#: argos/ui/window.py:1137
 msgid "Enregistrée sous « {0} »"
 msgstr ""
 
-#: argos/ui/window.py:1145
+#: argos/ui/window.py:1154
 msgid "« {0} » annotée"
 msgstr ""
 
-#: argos/ui/window.py:1164
+#: argos/ui/window.py:1177
 msgid "modifiée"
 msgstr ""
 
-#: argos/ui/window.py:1246
+#: argos/ui/window.py:1265
 msgid "{0} sur {1}"
 msgstr ""
 
-#: argos/ui/window.py:1248
+#: argos/ui/window.py:1267
 msgid "{0} sur {1} photo"
 msgid_plural "{0} sur {1} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:665
+#: argos/ui/window.py:671
 msgid "« {0} » sélectionné"
 msgstr ""
 
-#: argos/ui/window.py:666
+#: argos/ui/window.py:672
 msgid "« {0} » sélectionnée ({1})"
-msgstr ""
-
-#: argos/backend/edit.py:327
-msgid "La copie de sauvegarde a changé. La photo a été conservée."
 msgstr ""

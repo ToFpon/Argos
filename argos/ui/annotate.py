@@ -153,10 +153,11 @@ class AnnotateWindow(Adw.Window):
         self._saving = False
         self._close_after_save = False
         try:
+            self._source_version = os.stat(path)
             pb = GdkPixbuf.Pixbuf.new_from_file(path)
             pb = pb.apply_embedded_orientation() or pb
-        except GLib.Error as e:
-            alert(main_window, tr("Image illisible"), shown(e.message))
+        except (GLib.Error, OSError) as e:
+            alert(main_window, tr("Image illisible"), shown(getattr(e, "message", None) or str(e)))
             GLib.idle_add(self.destroy)
             return
         self.img_w, self.img_h = pb.get_width(), pb.get_height()
@@ -455,6 +456,9 @@ class AnnotateWindow(Adw.Window):
             try:
                 if replace_original:
                     undo = edit.Undo(os.path.realpath(src))
+                    if not edit._unchanged(self._source_version, undo.original):
+                        raise edit.EditError(tr(
+                            "La photo a changé depuis son ouverture. Enregistrez le dessin sous un autre nom."))
                 written = edit.write_surface(surface, target, replace=True,
                                              meta_from=src if replace_original else None, undo=undo)
                 GLib.idle_add(lambda: (self._written(written, undo, rendered), False)[1])
@@ -476,6 +480,8 @@ class AnnotateWindow(Adw.Window):
 
     def _written(self, target: str, undo, rendered):
         self._saving = False
+        if undo is not None:
+            self._source_version = undo.written  # version publiée, même si le chemin a déjà changé
         self.dirty = tuple(self.shapes) != rendered
         toast(self.toast_overlay, tr("Image enregistrée : {0}").format(shown(os.path.basename(target))))
         if self.main is not None and hasattr(self.main, "annotation_saved") and self.main.get_application():
