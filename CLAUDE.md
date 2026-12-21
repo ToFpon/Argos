@@ -285,6 +285,7 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
 - Si ImageMagick dépasse 300 s, `edit.apply` traduit `TimeoutExpired` en `EditError` : sinon le fil de sauvegarde
   finit sans avertir la fenêtre et `_saving` reste vrai. Voir `SaveTimeoutTest` dans test_audit.
 - settings.json en `ensure_ascii` : un dernier dossier au nom non UTF-8 bloquait tout enregistrement des réglages.
+  Au chargement, écarter individuellement les dimensions invalides et les durées impossibles pour GLib (millisecondes non signées). Une largeur de 2³² empêchait GTK de créer la fenêtre (tests/test_settings.py).
 - Renommer en changeant la seule casse sur une clé FAT / exFAT (« photo.JPG » → « photo.jpg ») : refusé
   (« existe déjà », même fichier). Dans `rename`, comparer les `lstat` sans suivre les liens, puis vérifier
   le nom exact dans le dossier seulement si l’inode est identique. `samefile` seul autorisait à renommer

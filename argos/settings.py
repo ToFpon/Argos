@@ -46,12 +46,21 @@ DEFAULTS: dict[str, Any] = {
 }
 
 
-def _fits(value, default) -> bool:
+def _fits(key, value) -> bool:
     """Valeur du bon type (un settings.json abîmé ou écrit à la main ne doit rien casser)."""
+    default = DEFAULTS[key]
     if isinstance(default, bool):
         return isinstance(value, bool)
-    if isinstance(default, (int, float)):
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if isinstance(default, int):
+        if type(value) not in (int, float) or not -(2**31) <= value < 2**31 or int(value) != value:
+            return False  # entier signé GTK, y compris les anciennes valeurs comme 1100.0
+        if key in ("window_width", "window_height"):
+            return value > 0
+        if key == "slideshow_delay":
+            return 0 < value * 1000 < 2**32  # GLib.timeout_add en millisecondes
+        return True
+    if isinstance(default, float):
+        return type(value) in (int, float) and 0 <= value <= 1  # info_ratio
     return isinstance(value, type(default))
 
 
@@ -63,7 +72,7 @@ class Settings:
             with open(path, encoding="utf-8") as fh:
                 loaded = json.load(fh)
             if isinstance(loaded, dict):
-                self.data = {k: v for k, v in loaded.items() if k in DEFAULTS and _fits(v, DEFAULTS[k])}
+                self.data = {k: v for k, v in loaded.items() if k in DEFAULTS and _fits(k, v)}
         except (OSError, ValueError):
             pass
         self._listeners = []
