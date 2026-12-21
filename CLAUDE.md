@@ -83,6 +83,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   Enregistrer sous…, Annuler les modifications), `guard(then)` = question « Enregistrer les modifications ? »
   avant de changer de photo, revenir à la grille ou fermer. Clavier en capture (`_on_key`) : ← → Espace Retour
   arrière Page↑↓ Début Fin, Échap (recadrage → plein écran → grille), Entrée applique le recadrage.
+  Début et Fin passent aussi par guard. Déjà à la borne demandée, ne pas recharger la photo, ce qui effacerait
+  les retouches en cours (test_jump).
 - Grille et bande « moteur d'Odysseus » (demande de Tof) : modèle VIRTUEL `gallery.EntryList` (Gio.ListModel, `Item`
   créés à la demande, pour les cases affichées seulement), `max_columns` = vrai nombre de colonnes d'après la largeur
   (`columns_for` dans `do_size_allocate` — déclaré dans CHAQUE classe, pas dans le mixin `_SizedGrid`), modèle branché
