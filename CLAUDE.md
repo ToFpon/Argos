@@ -200,6 +200,8 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   largeur du nom, extension non sélectionnée), corbeille, supprimer (Maj+Suppr, question de Nautilus). Cible = `_ctx`
   (oubliée 300 ms après la fermeture du menu : l'action part après), sinon la photo affichée / sélectionnée ;
   `_removed` / `_renamed` tiennent listes, cache des dossiers et photo affichée à jour.
+  Comparer aussi les dossiers par samefile dans le fil de transfert. Déplacer vers un lien sur le dossier
+  de départ renommait la photo en « (2) » et la retirait de la liste (test_transfer_alias).
   PIÈGE GTK 4.14 (Nausicaa) vu ici : menu accroché à la vue ou au Gtk.GridView = tronqué avec barre de défilement ;
   accroché à un Gtk.Overlay (`view.get_parent()`, `grid_overlay`) = entier. `translate_coordinates` : (x, y) ou
   (ok, x, y) selon PyGObject.
