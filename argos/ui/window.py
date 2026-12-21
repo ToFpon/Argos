@@ -72,6 +72,8 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         # attendent sa fin — sinon la rotation était appliquée DEUX fois à la photo
         self._saving = False
         self._after_save: list = []
+        self._exports = 0
+        self._close_after_exports = False
         self._folder_cache: "OrderedDict[str, tuple]" = OrderedDict()   # dossier → (options, (dossiers, photos))
 
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=150)
@@ -1209,15 +1211,32 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
                     self.save(force=True)
                 return
 
+            def finished(written, error):
+                self._exports -= 1
+                if error is not None:
+                    self._close_after_exports = False
+                    alert(self, tr("Enregistrement impossible"), shown(str(error)))
+                else:
+                    self._saved(path, written, None)
+                    if not self._exports and self._close_after_exports:
+                        self._close_after_exports = False
+                        self.close()  # repasser par la question si une retouche est en attente
+                return False
+
             def work():
                 try:
                     # le sélecteur a déjà demandé « Remplacer ? » si le nom existait
                     written = edit.apply(path, target, rotation, crop, replace=True)
-                    GLib.idle_add(lambda: (self._saved(path, written, None), False)[1])
-                except (edit.EditError, OSError) as e:
-                    msg = str(e)
-                    GLib.idle_add(lambda: (alert(self, tr("Enregistrement impossible"), shown(msg)), False)[1])
-            threading.Thread(target=work, daemon=True).start()
+                except Exception as e:  # noqa: BLE001 — ne jamais laisser la fermeture bloquée
+                    GLib.idle_add(finished, None, e)
+                else:
+                    GLib.idle_add(finished, written, None)
+
+            self._exports += 1
+            try:
+                threading.Thread(target=work, daemon=True).start()
+            except RuntimeError as e:
+                finished(None, e)
         d.save(self, None, done)
 
     def _zoom(self, step: int):
@@ -1391,6 +1410,9 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         return False
 
     def _on_close(self, *_):
+        if self._exports:
+            self._close_after_exports = True
+            return True
         if (self._saving or self.pending()) and not getattr(self, "_closing", False):
             def go():
                 self._closing = True
