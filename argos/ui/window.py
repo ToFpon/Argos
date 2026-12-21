@@ -1073,13 +1073,13 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
     def _edit_params(self):
         return self.view.rotation % 4, self.view.crop
 
-    def save(self, after=None):
+    def save(self, after=None, *, force=False):
         """Remplace la photo par sa version pivotée / recadrée ; l'original est gardé pour « Annuler »."""
         if self._saving:
             if after is not None:
                 self._after_save.append(after)
             return
-        if not self.pending():
+        if not self.pending() and not (force and self.editable()):
             return
         path = self.picture.path
         rotation, crop = self._edit_params()
@@ -1155,7 +1155,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
             self.show_index(self.index)
 
     def save_as(self):
-        if not self.editable():
+        if self._saving or not self.editable():
             return
         path = self.picture.path
         stem, ext = os.path.splitext(os.path.basename(path))
@@ -1188,6 +1188,12 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
                 alert(self, tr("Format inconnu"),
                       tr("Terminez le nom par l'extension du format voulu : {0}").format(
                           ", ".join("." + e for e in edit.SAVE_FORMATS)))
+                return
+
+            if os.path.realpath(target) == os.path.realpath(path):
+                # Même photo, y compris via un lien : sauvegarde d’annulation et navigation différée.
+                if self.editable() and self.picture.path == path and self._edit_params() == (rotation, crop):
+                    self.save(force=True)
                 return
 
             def work():
