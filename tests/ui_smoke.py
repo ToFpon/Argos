@@ -283,6 +283,25 @@ def steps(app):
     yield lambda: win.picture.path.endswith("photo 7.gif")
     check(win.picture.animation is not None and not win.editable(), "GIF animé : animé, pas de retouche")
 
+    # Annuler depuis le toast de la photo précédente pendant une nouvelle retouche
+    from unittest.mock import patch
+    win.show_index(0)
+    yield lambda: win.picture is not None and win.picture.path.endswith("photo 1.jpg")
+    first = win.picture.path
+    win.rotate(1)
+    with patch("argos.ui.window.toast") as saved:
+        win.save()
+        yield lambda: saved.called and not win._saving and win.picture.width == 200
+        restore_first = saved.call_args.args[3]
+    win.show_index(1)
+    yield lambda: win.picture is not None and win.picture.path.endswith("photo 2.jpg")
+    win.rotate(1)
+    restore_first()
+    yield 500
+    check(dims(first) == (300, 200), "Annuler restaure la première photo")
+    check(win.pending() and win.view.rotation == 1, "Annuler conserve la rotation de la deuxième photo")
+    win.revert()
+
     # pivoter puis enregistrer
     win.show_index(0)
     yield lambda: win.picture.path.endswith("photo 1.jpg")
