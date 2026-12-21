@@ -373,7 +373,15 @@ class FileMenu:
                     except GLib.Error as e:
                         errors.append(f"{os.path.basename(path)} : {e.message}")
                 GLib.idle_add(lambda: (self._transferred(ok, errors, move, dest_dir), False)[1])
-            threading.Thread(target=work, daemon=True).start()
+
+            def start():
+                threading.Thread(target=work, daemon=True).start()
+
+            if move and self.stack.get_visible_child_name() == "viewer" and self.picture is not None \
+                    and self.picture.path in paths:
+                self.guard(start)
+            else:
+                start()
         d.select_folder(self, None, done)
 
     def _transferred(self, ok, errors, move, dest_dir):
