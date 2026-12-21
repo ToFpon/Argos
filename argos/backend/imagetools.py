@@ -78,16 +78,6 @@ def _tmp_name(folder: str, ext: str = "image") -> str:
     return tmp
 
 
-def _fsync_dir(folder: str):
-    try:
-        fd = os.open(folder, os.O_RDONLY)
-        try:
-            os.fsync(fd)
-        finally:
-            os.close(fd)
-    except OSError:
-        pass
-
 # formats écrits (ImageMagick 6 d'Ubuntu 24.04 : HEIC / AVIF en lecture seule)
 OUTPUT_FORMATS = [("jpg", "JPEG"), ("png", "PNG"), ("webp", "WebP"), ("tiff", "TIFF"), ("bmp", "BMP"),
                   ("gif", "GIF")]
@@ -170,14 +160,12 @@ def command(src: str, out: str, o: Options) -> list[str]:
 
 
 def _fsync(path: str):
+    # Une erreur d’écriture peut n’être signalée qu’ici. La transmettre au bilan du lot.
+    fd = os.open(path, os.O_RDONLY)
     try:
-        fd = os.open(path, os.O_RDONLY)
-        try:
-            os.fsync(fd)
-        finally:
-            os.close(fd)
-    except OSError:
-        pass
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
@@ -218,14 +206,14 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                 except OSError:
                     pass
                 os.replace(tmp, src)                     # remplacement voulu, d'un coup
-                _fsync_dir(folder)
                 res.created.append(src)
+                _fsync(folder)
             else:
                 final = edit._place_new(tmp, dst)
                 res.created.append(final)
                 if o.replace:
                     # autre format : l'original ne part qu'une fois la nouvelle image sur le disque
-                    _fsync_dir(folder)
+                    _fsync(folder)
                     os.sync()
                     Gio.File.new_for_path(src).trash(None)
                     res.trashed.append(src)

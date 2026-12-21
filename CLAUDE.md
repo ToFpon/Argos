@@ -100,6 +100,9 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   `os.replace` / autre format nouvelle image puis original à la corbeille ; Job réduit : progression, annulation
   qui tue ImageMagick) + `ui/image_dialog.py` (dialogue d'Odysseus, progression et Annuler DANS le dialogue,
   fermer = annuler ; derniers choix dans les réglages `image_*`). Traductions reprises des catalogues d'Odysseus.
+  `imagetools._fsync` : remonter les erreurs du fichier temporaire avant remplacement et du répertoire
+  avant mise à la corbeille. Après os.replace, une erreur du répertoire se signale mais le remplacement
+  a déjà eu lieu (garder le chemin dans created pour rafraîchir la vue). Tests fsync de ImageToolsTest.
 - Annoter (idée d'un utilisateur allemand ; reprise de `odysseus/ui/annotate.py` — Argos reste INDÉPENDANT
   d'Odysseus, choix de Tof) : `ui/annotate.py`, fonctionnalité `annotate` (cairo : python3-gi-cairo en Depends),
   touche A, bouton crayon de l'en-tête (`annotate_button`, suit la fonctionnalité en direct), clic droit, menu
