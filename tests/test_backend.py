@@ -204,6 +204,34 @@ class ImageToolsTest(unittest.TestCase):
         self.assertEqual(os.path.basename(res.created[0]), "a (2).webp")
         self.assertEqual([n for n in os.listdir(self.d) if n.startswith(".argos-")], [])
 
+    def test_file_fsync_error_keeps_original(self):
+        from unittest.mock import patch
+        before = read(self.a)
+        o = self.it.Options(resize="scale", scale=50, replace=True)
+        with patch.object(os, "fsync", side_effect=OSError(5, "EIO")):
+            with self.assertRaises(self.it.ToolError):
+                self.it.process(self.it.Job(), [self.a], o)
+        self.assertEqual(read(self.a), before)
+        self.assertFalse(any(n.startswith(".argos-") for n in os.listdir(self.d)))
+
+    def test_directory_fsync_error_prevents_trash(self):
+        from unittest.mock import patch
+        import stat
+        sync = os.fsync
+
+        def fail_directory(fd):
+            if stat.S_ISDIR(os.fstat(fd).st_mode):
+                raise OSError(5, "EIO")
+            sync(fd)
+
+        with patch.object(os, "fsync", fail_directory), patch.object(os, "sync"), \
+                patch.object(self.it.Gio.File, "new_for_path") as gio:
+            result = self.it.process(self.it.Job(), [self.a], self.it.Options(fmt="png", replace=True))
+        gio.return_value.trash.assert_not_called()
+        self.assertTrue(os.path.isfile(self.a))
+        self.assertEqual(result.trashed, [])
+        self.assertEqual(result.errors, [(self.a, "EIO")])
+
     def test_replace_same_format(self):
         o = self.it.Options(resize="scale", scale=50, replace=True)
         self.it.process(self.it.Job(), [self.a], o)
