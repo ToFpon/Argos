@@ -23,11 +23,15 @@ msgstr ""
 msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
 msgstr ""
 
-#: argos/backend/edit.py:339
-msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
+#: argos/backend/edit.py:331
+msgid "La photo a changé depuis son affichage. Elle a été conservée."
 msgstr ""
 
 #: argos/backend/edit.py:341
+msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
+msgstr ""
+
+#: argos/backend/edit.py:343
 msgid "La copie de sauvegarde a changé. La photo a été conservée."
 msgstr ""
 
@@ -71,11 +75,11 @@ msgstr ""
 msgid "Décodeur HEIC absent ? Installez-le avec :\n{0}"
 msgstr ""
 
-#: argos/backend/loader.py:170
+#: argos/backend/loader.py:171
 msgid "Image trop grande"
 msgstr ""
 
-#: argos/backend/loader.py:187
+#: argos/backend/loader.py:189
 msgid "Format non pris en charge : installez le paquet « {0} »"
 msgstr ""
 
@@ -175,7 +179,7 @@ msgstr ""
 msgid "Ajouter un texte"
 msgstr ""
 
-#: argos/ui/annotate.py:363 argos/ui/annotate.py:517 argos/ui/common.py:222 argos/ui/filemenu.py:401
+#: argos/ui/annotate.py:363 argos/ui/annotate.py:517 argos/ui/common.py:222 argos/ui/filemenu.py:415
 msgid "Annuler"
 msgstr ""
 
@@ -183,7 +187,7 @@ msgstr ""
 msgid "Ajouter"
 msgstr ""
 
-#: argos/ui/annotate.py:479 argos/ui/window.py:1118 argos/ui/window.py:1219
+#: argos/ui/annotate.py:479 argos/ui/window.py:1121 argos/ui/window.py:1219
 msgid "Enregistrement impossible"
 msgstr ""
 
@@ -203,7 +207,7 @@ msgstr ""
 msgid "Rétablir (Ctrl+Maj+Z)"
 msgstr ""
 
-#: argos/ui/annotate.py:181 argos/ui/annotate.py:518 argos/ui/image_dialog.py:33 argos/ui/window.py:230
+#: argos/ui/annotate.py:181 argos/ui/annotate.py:518 argos/ui/image_dialog.py:33 argos/ui/window.py:232
 msgid "Enregistrer"
 msgstr ""
 
@@ -259,7 +263,7 @@ msgstr ""
 msgid "Opacité"
 msgstr ""
 
-#: argos/ui/annotate.py:438 argos/ui/window.py:1201
+#: argos/ui/annotate.py:438 argos/ui/window.py:1204
 msgid "Format inconnu"
 msgstr ""
 
@@ -279,7 +283,7 @@ msgstr ""
 msgid "Ne pas enregistrer"
 msgstr ""
 
-#: argos/ui/annotate.py:439 argos/ui/window.py:1202
+#: argos/ui/annotate.py:439 argos/ui/window.py:1205
 msgid "Terminez le nom par l'extension du format voulu : {0}"
 msgstr ""
 
@@ -323,15 +327,15 @@ msgstr ""
 msgid "Image copiée"
 msgstr ""
 
-#: argos/ui/filemenu.py:400 argos/ui/filemenu.py:402
+#: argos/ui/filemenu.py:414 argos/ui/filemenu.py:416
 msgid "Renommer"
 msgstr ""
 
-#: argos/ui/filemenu.py:515
+#: argos/ui/filemenu.py:529
 msgid "Si vous supprimez un élément, il sera définitivement perdu."
 msgstr ""
 
-#: argos/ui/filemenu.py:96 argos/ui/preferences.py:91 argos/ui/window.py:98
+#: argos/ui/filemenu.py:96 argos/ui/preferences.py:91 argos/ui/window.py:100
 msgid "Diaporama"
 msgstr ""
 
@@ -347,23 +351,23 @@ msgstr ""
 msgid "Copier l'image"
 msgstr ""
 
-#: argos/ui/filemenu.py:140 argos/ui/filemenu.py:120 argos/ui/shortcuts.py:27 argos/ui/window.py:96
+#: argos/ui/filemenu.py:140 argos/ui/filemenu.py:120 argos/ui/shortcuts.py:27 argos/ui/window.py:98
 msgid "Convertir / redimensionner…"
 msgstr ""
 
-#: argos/ui/filemenu.py:393 argos/ui/info.py:143 argos/ui/window.py:101
+#: argos/ui/filemenu.py:407 argos/ui/info.py:143 argos/ui/window.py:103
 msgid "Nom"
 msgstr ""
 
-#: argos/ui/filemenu.py:433
+#: argos/ui/filemenu.py:447
 msgid "Nom impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:535
+#: argos/ui/filemenu.py:549
 msgid "Impossible de mettre à la corbeille"
 msgstr ""
 
-#: argos/ui/filemenu.py:122 argos/ui/shortcuts.py:28 argos/ui/window.py:97
+#: argos/ui/filemenu.py:122 argos/ui/shortcuts.py:28 argos/ui/window.py:99
 msgid "Annoter l'image…"
 msgstr ""
 
@@ -391,75 +395,75 @@ msgstr ""
 msgid "Copier vers"
 msgstr ""
 
-#: argos/ui/filemenu.py:377
+#: argos/ui/filemenu.py:391
 msgid "Déplacement impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:377
+#: argos/ui/filemenu.py:391
 msgid "Copie impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:493
+#: argos/ui/filemenu.py:507
 msgid "Supprimer définitivement « {0} » ?"
 msgstr ""
 
-#: argos/ui/filemenu.py:495
+#: argos/ui/filemenu.py:509
 msgid "Supprimer définitivement l'élément sélectionné ?"
 msgid_plural "Supprimer définitivement les {0} éléments sélectionnés ?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:510
+#: argos/ui/filemenu.py:524
 msgid "Suppression impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:516
+#: argos/ui/filemenu.py:530
 msgid "Supprimer"
 msgstr ""
 
-#: argos/ui/filemenu.py:435
+#: argos/ui/filemenu.py:449
 msgid "« {0} » existe déjà"
 msgstr ""
 
-#: argos/ui/filemenu.py:455
+#: argos/ui/filemenu.py:469
 msgid "Renommage impossible"
 msgstr ""
 
-#: argos/ui/filemenu.py:537
+#: argos/ui/filemenu.py:551
 msgid "« {0} » mis à la corbeille"
 msgstr ""
 
-#: argos/ui/filemenu.py:383
+#: argos/ui/filemenu.py:397
 msgid "« {0} » déplacée dans {1}"
 msgstr ""
 
-#: argos/ui/filemenu.py:383
+#: argos/ui/filemenu.py:397
 msgid "« {0} » copiée dans {1}"
 msgstr ""
 
-#: argos/ui/filemenu.py:385
+#: argos/ui/filemenu.py:399
 msgid "{0} photo déplacée dans {1}"
 msgid_plural "{0} photos déplacées dans {1}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:386
+#: argos/ui/filemenu.py:400
 msgid "{0} photo copiée dans {1}"
 msgid_plural "{0} photos copiées dans {1}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:512
+#: argos/ui/filemenu.py:526
 msgid "« {0} » supprimée"
 msgstr ""
 
-#: argos/ui/filemenu.py:539
+#: argos/ui/filemenu.py:553
 msgid "{0} photo mise à la corbeille"
 msgid_plural "{0} photos mises à la corbeille"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/filemenu.py:514
+#: argos/ui/filemenu.py:528
 msgid "{0} photo supprimée"
 msgid_plural "{0} photos supprimées"
 msgstr[0] ""
@@ -671,7 +675,7 @@ msgstr ""
 msgid "Dimensions"
 msgstr ""
 
-#: argos/ui/info.py:148 argos/ui/window.py:103
+#: argos/ui/info.py:148 argos/ui/window.py:105
 msgid "Taille"
 msgstr ""
 
@@ -707,7 +711,7 @@ msgstr ""
 msgid "Ouvrir Argos sur"
 msgstr ""
 
-#: argos/ui/preferences.py:53 argos/ui/shortcuts.py:44 argos/ui/window.py:110
+#: argos/ui/preferences.py:53 argos/ui/shortcuts.py:44 argos/ui/window.py:112
 msgid "Préférences"
 msgstr ""
 
@@ -893,11 +897,11 @@ msgstr ""
 msgid "Dossier parent"
 msgstr ""
 
-#: argos/ui/shortcuts.py:43 argos/ui/window.py:593
+#: argos/ui/shortcuts.py:43 argos/ui/window.py:595
 msgid "Ouvrir un dossier"
 msgstr ""
 
-#: argos/ui/shortcuts.py:45 argos/ui/window.py:111
+#: argos/ui/shortcuts.py:45 argos/ui/window.py:113
 msgid "Raccourcis clavier"
 msgstr ""
 
@@ -935,139 +939,139 @@ msgid_plural "{0} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:94
+#: argos/ui/window.py:96
 msgid "Ouvrir un dossier…"
 msgstr ""
 
-#: argos/ui/window.py:95
+#: argos/ui/window.py:97
 msgid "Ouvrir des photos…"
 msgstr ""
 
-#: argos/ui/window.py:102
+#: argos/ui/window.py:104
 msgid "Date de modification"
 msgstr ""
 
-#: argos/ui/window.py:104
+#: argos/ui/window.py:106
 msgid "Ordre inverse"
 msgstr ""
 
-#: argos/ui/window.py:105
+#: argos/ui/window.py:107
 msgid "Trier par"
 msgstr ""
 
-#: argos/ui/window.py:107
+#: argos/ui/window.py:109
 msgid "Afficher les fichiers cachés"
 msgstr ""
 
-#: argos/ui/window.py:112
+#: argos/ui/window.py:114
 msgid "À propos d'Argos"
 msgstr ""
 
-#: argos/ui/window.py:228
+#: argos/ui/window.py:230
 msgid "Enregistrer sous…"
 msgstr ""
 
-#: argos/ui/window.py:229
+#: argos/ui/window.py:231
 msgid "Annuler les modifications"
 msgstr ""
 
-#: argos/ui/window.py:805
+#: argos/ui/window.py:807
 msgid "Diaporama — Espace : pause, Échap : arrêter"
 msgstr ""
 
-#: argos/ui/window.py:967 argos/ui/window.py:917
+#: argos/ui/window.py:969 argos/ui/window.py:919
 msgid "Lecture impossible"
 msgstr ""
 
-#: argos/ui/window.py:1077
+#: argos/ui/window.py:1079
 msgid "Enregistrer les modifications ?"
 msgstr ""
 
-#: argos/ui/window.py:114
+#: argos/ui/window.py:116
 msgid "Menu principal"
 msgstr ""
 
-#: argos/ui/window.py:119
+#: argos/ui/window.py:121
 msgid "Dossier parent (Alt+↑)"
 msgstr ""
 
-#: argos/ui/window.py:122
+#: argos/ui/window.py:124
 msgid "Barre latérale (F9)"
 msgstr ""
 
-#: argos/ui/window.py:140 argos/ui/window.py:502
+#: argos/ui/window.py:142 argos/ui/window.py:504
 msgid "Aucune image"
 msgstr ""
 
-#: argos/ui/window.py:173 argos/ui/window.py:200
+#: argos/ui/window.py:175 argos/ui/window.py:202
 msgid "Propriétés (I)"
 msgstr ""
 
-#: argos/ui/window.py:207
+#: argos/ui/window.py:209
 msgid "Ajuster à la fenêtre / taille réelle (0 / 1)"
 msgstr ""
 
-#: argos/ui/window.py:220
+#: argos/ui/window.py:222
 msgid "Recadrer (C)"
 msgstr ""
 
-#: argos/ui/window.py:224
+#: argos/ui/window.py:226
 msgid "Annoter l'image (A)"
 msgstr ""
 
-#: argos/ui/window.py:231
+#: argos/ui/window.py:233
 msgid "Remplacer la photo (Ctrl+S)"
 msgstr ""
 
-#: argos/ui/window.py:310
+#: argos/ui/window.py:312
 msgid "Bande de vignettes (F9)"
 msgstr ""
 
-#: argos/ui/window.py:329
+#: argos/ui/window.py:331
 msgid "Libre"
 msgstr ""
 
-#: argos/ui/window.py:329
+#: argos/ui/window.py:331
 msgid "Comme l'original"
 msgstr ""
 
-#: argos/ui/window.py:333
+#: argos/ui/window.py:335
 msgid "Glissez pour tracer le cadre, ses bords et ses coins pour l'ajuster"
 msgstr ""
 
-#: argos/ui/window.py:340
+#: argos/ui/window.py:342
 msgid "Recadrer"
 msgstr ""
 
-#: argos/ui/window.py:498
+#: argos/ui/window.py:500
 msgid "Accès impossible"
 msgstr ""
 
-#: argos/ui/window.py:607
+#: argos/ui/window.py:609
 msgid "Ouvrir des photos"
 msgstr ""
 
-#: argos/ui/window.py:608
+#: argos/ui/window.py:610
 msgid "Images"
 msgstr ""
 
-#: argos/ui/window.py:821
+#: argos/ui/window.py:823
 msgid "Fin du diaporama"
 msgstr ""
 
-#: argos/ui/window.py:836
+#: argos/ui/window.py:838
 msgid "Diaporama en pause"
 msgstr ""
 
-#: argos/ui/window.py:839
+#: argos/ui/window.py:841
 msgid "Diaporama repris"
 msgstr ""
 
-#: argos/ui/window.py:968
+#: argos/ui/window.py:970
 msgid "Il manque peut-être un décodeur : sudo apt install gstreamer1.0-libav gstreamer1.0-plugins-bad — ou ouvrez la vidéo avec un autre lecteur (clic droit, Ouvrir avec)."
 msgstr ""
 
-#: argos/ui/window.py:1175
+#: argos/ui/window.py:1178
 msgid "Enregistrer sous"
 msgstr ""
 
@@ -1077,102 +1081,102 @@ msgid_plural "{0} vidéos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:125
+#: argos/ui/window.py:127
 msgid "Ouvrir un dossier (Ctrl+O)"
 msgstr ""
 
-#: argos/ui/window.py:194
+#: argos/ui/window.py:196
 msgid "Retour au dossier (Échap)"
 msgstr ""
 
-#: argos/ui/window.py:202
+#: argos/ui/window.py:204
 msgid "Plein écran (F11)"
 msgstr ""
 
-#: argos/ui/window.py:205
+#: argos/ui/window.py:207
 msgid "Zoom arrière (−)"
 msgstr ""
 
-#: argos/ui/window.py:211
+#: argos/ui/window.py:213
 msgid "Zoom avant (+)"
 msgstr ""
 
-#: argos/ui/window.py:215
+#: argos/ui/window.py:217
 msgid "Pivoter à gauche (Maj+R)"
 msgstr ""
 
-#: argos/ui/window.py:217
+#: argos/ui/window.py:219
 msgid "Pivoter à droite (R)"
 msgstr ""
 
-#: argos/ui/window.py:328
+#: argos/ui/window.py:330
 msgid "Proportions"
 msgstr ""
 
-#: argos/ui/window.py:799
+#: argos/ui/window.py:801
 msgid "Aucune photo pour le diaporama"
 msgstr ""
 
-#: argos/ui/window.py:968
+#: argos/ui/window.py:970
 msgid "Format non pris en charge, ou fichier abîmé."
 msgstr ""
 
-#: argos/ui/window.py:1078
+#: argos/ui/window.py:1080
 msgid "« {0} » a été pivotée ou recadrée."
 msgstr ""
 
-#: argos/ui/window.py:1079
+#: argos/ui/window.py:1081
 msgid "Abandonner"
 msgstr ""
 
-#: argos/ui/window.py:1124
+#: argos/ui/window.py:1127
 msgid "Impossible d'annuler"
 msgstr ""
 
-#: argos/ui/window.py:267
+#: argos/ui/window.py:269
 msgid "Photo précédente"
 msgstr ""
 
-#: argos/ui/window.py:267
+#: argos/ui/window.py:269
 msgid "Photo suivante"
 msgstr ""
 
-#: argos/ui/window.py:667
+#: argos/ui/window.py:669
 msgid "{0} sélectionnée ({1})"
 msgid_plural "{0} sélectionnées ({1})"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:1134
+#: argos/ui/window.py:1137
 msgid "« {0} » enregistrée"
 msgstr ""
 
-#: argos/ui/window.py:1137
+#: argos/ui/window.py:1140
 msgid "Enregistrée sous « {0} »"
 msgstr ""
 
-#: argos/ui/window.py:1154
+#: argos/ui/window.py:1157
 msgid "« {0} » annotée"
 msgstr ""
 
-#: argos/ui/window.py:1177
+#: argos/ui/window.py:1180
 msgid "modifiée"
 msgstr ""
 
-#: argos/ui/window.py:1265
+#: argos/ui/window.py:1285
 msgid "{0} sur {1}"
 msgstr ""
 
-#: argos/ui/window.py:1267
+#: argos/ui/window.py:1287
 msgid "{0} sur {1} photo"
 msgid_plural "{0} sur {1} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: argos/ui/window.py:671
+#: argos/ui/window.py:673
 msgid "« {0} » sélectionné"
 msgstr ""
 
-#: argos/ui/window.py:672
+#: argos/ui/window.py:674
 msgid "« {0} » sélectionnée ({1})"
 msgstr ""

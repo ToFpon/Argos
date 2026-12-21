@@ -1094,13 +1094,14 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
             return
         path = self.picture.path
         rotation, crop = self._edit_params()
+        expected = self.picture.source_version
         self._saving = True
         if after is not None:
             self._after_save.append(after)
 
         def work():
             try:
-                undo = edit.Undo(path)
+                undo = edit.Undo(path, expected=expected)
                 edit.apply(path, path, rotation, crop, replace=True, undo=undo)
                 GLib.idle_add(lambda: (self._saved(path, path, undo), False)[1])
             except (edit.EditError, OSError) as e:
