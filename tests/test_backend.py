@@ -193,6 +193,29 @@ class ImageToolsTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.d)
 
+    def test_unwritable_first_folder(self):
+        from unittest.mock import patch
+        allocate = self.it._tmp_name
+        calls = []
+
+        def fail_first(folder):
+            if not calls:
+                raise PermissionError(13, "EACCES")
+            return allocate(folder)
+
+        with patch.object(self.it, "_tmp_name", fail_first):
+            result = self.it.process(self.it.Job(), [self.a, self.b], self.it.Options(suffix="-copie"),
+                                     on_file=lambda i, ok: calls.append((i, ok)))
+        self.assertEqual(calls, [(0, False), (1, True)])
+        self.assertEqual(result.errors, [(self.a, "EACCES")])
+        self.assertEqual(result.created, [os.path.join(self.d, "b-copie.png")])
+        self.assertTrue(os.path.isfile(result.created[0]))
+
+    def test_missing_destination(self):
+        options = self.it.Options(dest_dir=os.path.join(self.d, "disparu"))
+        with self.assertRaises(self.it.ToolError):
+            self.it.process(self.it.Job(), [self.a], options)
+
     def test_convert_and_resize_new_files(self):
         o = self.it.Options(resize="fit", width=200, height=200, fmt="webp")
         res = self.it.process(self.it.Job(), [self.a, self.b], o)

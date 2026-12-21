@@ -253,7 +253,10 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   n'y échappe pas : « 50%off.jpg », dossier « Taux 5%o » → pivoter, recadrer, « Convertir / redimensionner »
   répondaient « no images defined ». `edit.magick_paths(src, out)` (repris d'Odysseus) : avec un « % », ImageMagick
   ne voit que des liens aux noms sûrs dans un dossier privé `argos-img-*` ; utilisé par `edit.apply`, `_quality`
-  et `imagetools.process`. PIÈGE de test : `convert` d'un test qui FABRIQUE une photo au nom piégé se fait piéger
+  et `imagetools.process`. Placer aussi `_tmp_name` dans le try de chaque image : dossier disparu ou non
+  inscriptible → erreur dans le bilan, suite du lot traitée. Sinon le fil quitte sans prévenir la fenêtre
+  (tests `test_missing_destination` et `test_unwritable_first_folder`).
+  PIÈGE de test : `convert` d'un test qui FABRIQUE une photo au nom piégé se fait piéger
   aussi — la créer sous un nom sûr ailleurs puis la déplacer (`test_audit.photo`).
 - Photo ouverte par un lien symbolique : enregistrer (et « Annuler ») remplaçait le LIEN par un fichier ;
   maintenant la vraie photo est remplacée (`realpath` dans `edit.apply` / `restore`), le lien reste.

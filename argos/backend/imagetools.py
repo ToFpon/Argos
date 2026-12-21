@@ -182,9 +182,10 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
         folder = o.dest_dir if (o.dest_dir and not o.replace) else os.path.dirname(src)
         name = output_name(src, o)
         dst = os.path.join(folder, name)
-        tmp = _tmp_name(folder)
+        tmp = None
         ok = False
         try:
+            tmp = _tmp_name(folder)
             with edit.magick_paths(src, tmp) as (im_src, im_out):        # « % » dans un chemin : noms sûrs
                 p = job.popen(command(im_src, im_out, o), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                               text=True, errors="replace")
@@ -221,14 +222,14 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
                     res.new_items.append(final)
             ok = True
         except Cancelled:
-            if os.path.lexists(tmp):
+            if tmp is not None and os.path.lexists(tmp):
                 try:
                     os.remove(tmp)
                 except OSError:
                     pass
             raise
         except (OSError, GLib.Error, edit.EditError) as e:
-            if os.path.lexists(tmp):
+            if tmp is not None and os.path.lexists(tmp):
                 try:
                     os.remove(tmp)
                 except OSError:
