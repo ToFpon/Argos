@@ -69,6 +69,14 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.10" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Multi-page TIFF (scanned documents): rotating or resizing one in place keeps every page; before, only the first one was left. Cropping, annotating or converting it in place, which would keep only one page, is refused and the original is left untouched</li>
+          <li>Same protection for animated WebP, GIF and PNG images</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.9" date="2026-12-21">
       <description>
         <ul>

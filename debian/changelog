@@ -1,3 +1,13 @@
+argos-viewer (0.4.10~noble1) noble; urgency=medium
+
+  * TIFF de plusieurs pages (document numérisé) : le pivoter ou le
+    redimensionner en remplaçant l'original garde toutes les pages ; avant,
+    seule la première restait. Recadrer, annoter ou convertir sur place,
+    qui n'en garderait qu'une, est refusé : l'original reste intact.
+  * Même protection pour les WebP, GIF et PNG animés.
+
+ -- Tof <nourpon@gmail.com>  Mon, 21 Dec 2026 22:20:14 +0000
+
 argos-viewer (0.4.9~noble1) noble; urgency=medium
 
   * Retouches en attente (rotation, recadrage) protégées partout : touches

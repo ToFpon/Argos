@@ -414,6 +414,10 @@ class AnnotateWindow(Adw.Window):
         if not edit.pixbuf_writable(self.path) and os.path.splitext(self.path)[1].lower() != ".png":
             self.save_as()
             return
+        if edit.several(self.path):        # TIFF numérisé, WebP animé : une seule page aurait été réécrite
+            toast(self.toast_overlay, f"{shown(os.path.basename(self.path))} : {edit.several_text()}")
+            self.save_as()
+            return
         self._write(self.path, replace_original=True)
 
     def save_as(self):
@@ -455,6 +459,8 @@ class AnnotateWindow(Adw.Window):
             undo = None
             try:
                 if replace_original:
+                    if edit.several(src):
+                        raise edit.EditError(f"{os.path.basename(src)} : {edit.several_text()}")
                     undo = edit.Undo(os.path.realpath(src))
                     if not edit._unchanged(self._source_version, undo.original):
                         raise edit.EditError(tr(

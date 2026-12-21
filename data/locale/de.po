@@ -1223,3 +1223,6 @@ msgstr "Das Foto wurde seit dem Öffnen geändert. Speichern Sie die Zeichnung u
 
 msgid "La photo a changé depuis son affichage. Elle a été conservée."
 msgstr "Das Foto wurde seit der Anzeige geändert. Es wurde nicht überschrieben."
+
+msgid "plusieurs pages ou images, seule la première serait gardée. L'original est laissé tel quel."
+msgstr "mehrere Seiten oder Bilder, nur das erste würde erhalten bleiben. Das Original bleibt unverändert."

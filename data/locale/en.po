@@ -1218,3 +1218,6 @@ msgstr "The photo has changed since you opened it. Save the drawing under a diff
 
 msgid "La photo a changé depuis son affichage. Elle a été conservée."
 msgstr "The photo has changed since it was displayed. It was left untouched."
+
+msgid "plusieurs pages ou images, seule la première serait gardée. L'original est laissé tel quel."
+msgstr "several pages or images, only the first one would be kept. The original is left as is."

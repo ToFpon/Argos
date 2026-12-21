@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import os
 import shutil
+import struct
 import subprocess
 import tempfile
 from typing import Optional
@@ -84,11 +85,47 @@ def _quality(src: str) -> str:
     return "92"
 
 
+def several(path: str) -> bool:
+    """L'image a-t-elle plusieurs pages ou images (TIFF numérisé, WebP / GIF / PNG animé) ? D'après l'en-tête."""
+    import gi
+    gi.require_version("GdkPixbuf", "2.0")
+    from gi.repository import GdkPixbuf, GLib
+    try:
+        with open(path, "rb") as f:
+            head = f.read(32)
+            if head[:4] == b"RIFF" and head[8:16] == b"WEBPVP8X":
+                return len(head) > 20 and bool(head[20] & 2)
+            if head[:4] in (b"II*\0", b"MM\0*", b"II+\0", b"MM\0+"):
+                end, big = "<" if head[:1] == b"I" else ">", b"+" in head[:4]
+                (offset,) = struct.unpack_from(end + ("Q" if big else "I"), head, 8 if big else 4)
+                f.seek(offset)
+                (n,) = struct.unpack(end + ("Q" if big else "H"), f.read(8 if big else 2))
+                f.seek(n * (20 if big else 12), os.SEEK_CUR)
+                return any(f.read(8 if big else 4))              # adresse de la page suivante
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                f.seek(8)
+                while len(chunk := f.read(8)) == 8 and chunk[4:] != b"IDAT":
+                    if chunk[4:] == b"acTL":
+                        return True
+                    f.seek(struct.unpack(">I", chunk[:4])[0] + 4, os.SEEK_CUR)
+                return False
+        if head[:4] == b"GIF8":
+            return not GdkPixbuf.PixbufAnimation.new_from_file(path).is_static_image()
+    except (OSError, struct.error, OverflowError, ValueError, GLib.Error):
+        pass
+    return False
+
+
+def several_text() -> str:
+    # Traducteurs : précédé du nom de l'image et de « : »
+    return tr("plusieurs pages ou images, seule la première serait gardée. L'original est laissé tel quel.")
+
+
 def build_args(src: str, rotation: int = 0, crop: Optional[tuple[int, int, int, int]] = None,
-               out_ext: str = "", quality: str = "") -> list[str]:
+               out_ext: str = "", quality: str = "", every: bool = False) -> list[str]:
     """Arguments d'ImageMagick (sans la commande ni la sortie). crop = (x, y, l, h) en pixels de l'image AFFICHÉE
-    (après l'orientation EXIF et le quart de tour)."""
-    args = [os.path.abspath(src) + "[0]", "-auto-orient"]
+    (après l'orientation EXIF et le quart de tour). every : toutes les pages d'un TIFF."""
+    args = [os.path.abspath(src) + ("[0-99999]" if every else "[0]"), "-auto-orient"]
     if rotation % 4:
         args += ["-rotate", str(90 * (rotation % 4))]
     if crop is not None:
@@ -117,13 +154,17 @@ def apply(src: str, dest: str, rotation: int = 0, crop=None, replace: bool = Fal
     expected = _destination(dest, replace, undo)
     folder = os.path.dirname(os.path.abspath(dest)) or "."
     ext = os.path.splitext(dest)[1].lstrip(".").lower()
+    # TIFF numérisé : toutes les pages pivotées ; « [0] » ne gardait que la première, le reste perdu
+    every = ext in ("tif", "tiff") and os.path.splitext(src)[1].lower() in (".tif", ".tiff") and crop is None
+    if replace and not every and os.path.realpath(src) == os.path.realpath(dest) and several(src):
+        raise EditError(f"{os.path.basename(src)} : {several_text()}")
     quality = _quality(src) if ext in ("jpg", "jpeg", "webp") and os.path.splitext(src)[1].lower() in (
         ".jpg", ".jpeg", ".webp") else ""
     fd, tmp = tempfile.mkstemp(dir=folder, prefix=".argos-", suffix="." + (ext or "png"))
     os.close(fd)
     try:
         with magick_paths(src, tmp) as (im_src, im_out):
-            r = subprocess.run(cmd + build_args(im_src, rotation, crop, ext, quality)
+            r = subprocess.run(cmd + build_args(im_src, rotation, crop, ext, quality, every)
                                + [f"{ext}:{im_out}" if ext else im_out],
                                capture_output=True, text=True, errors="replace", timeout=300)
         if r.returncode != 0 or os.path.getsize(tmp) == 0:

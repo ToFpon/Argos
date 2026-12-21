@@ -81,6 +81,9 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   ui_smoke (rotation) et `test_undo_redirected_link`. La dernière vérification et os.replace restent distincts.
   Vérifier aussi la copie de secours avant et après lecture. Une copie tronquée ou remplacée doit bloquer
   « Annuler » sans écraser la retouche ni supprimer le fichier arrivé dans le cache (tests/test_backup.py).
+  TIFF de plusieurs pages, WebP / GIF / PNG animé (`edit.several`, d'après l'en-tête, repris d'Odysseus) : « [0] » ne
+  gardait que la PREMIÈRE page en remplaçant l'original. TIFF → TIFF : toutes les pages pivotées ; recadrage sur
+  place, Annoter, conversion avec « Remplacer » : refusés (`several_text`), l'original reste (`test_multipage`).
 - `ui/viewer.py` : `ImageView(Gtk.Widget)` dessiné à la main (`append_scaled_texture`, TRILINEAR en réduction,
   NEAREST à partir de 300 %). État : `fit` (ajusté, sans agrandir une petite image), `zoom`, centre `cx / cy`
   (fraction de l'image), `rotation` (quarts de tour d'affichage), `crop` en attente. `set_zoom(z, at)` garde le

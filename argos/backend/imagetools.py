@@ -138,8 +138,10 @@ def command(src: str, out: str, o: Options) -> list[str]:
     crochets dans le nom (« photo [1].jpg ») seraient lus comme tels. Le chemin est absolu : un
     « x:y.png » relatif serait lu comme le format « x »."""
     fmt = output_format(src, o)
-    animated = fmt == "gif" and ext_of(src) == "gif"
-    cmd = [tool(), os.path.abspath(src) + ("[0-99999]" if animated else "[0]")]
+    same = fmt == source_format(src)
+    animated = same and (fmt == "gif" or (fmt == "webp" and edit.several(src)))
+    every = animated or (same and fmt == "tiff")        # TIFF : toutes les pages d'un document numérisé
+    cmd = [tool(), os.path.abspath(src) + ("[0-99999]" if every else "[0]")]
     if animated:
         cmd.append("-coalesce")
     cmd.append("-auto-orient")               # photos de téléphone : pixels remis droits d'abord
@@ -153,7 +155,7 @@ def command(src: str, out: str, o: Options) -> list[str]:
         cmd += ["-background", "white", "-alpha", "remove", "-alpha", "off"]
     if fmt in LOSSY:
         cmd += ["-quality", str(max(1, min(100, o.quality)))]
-    if animated:
+    if animated and fmt == "gif":
         cmd += ["-layers", "optimize"]
     cmd.append(f"{CODER[fmt]}:{out}")
     return cmd
@@ -197,6 +199,9 @@ def process(job: Job, sources: list[str], o: Options, on_file=None) -> Result:
         try:
             if o.replace:
                 original = os.lstat(src)
+                fmt = output_format(src, o)
+                if (fmt != source_format(src) or fmt == "png") and edit.several(src):
+                    raise OSError(0, edit.several_text())
             tmp = _tmp_name(folder)
             with edit.magick_paths(src, tmp) as (im_src, im_out):        # « % » dans un chemin : noms sûrs
                 p = job.popen(command(im_src, im_out, o), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,

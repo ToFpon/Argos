@@ -560,6 +560,17 @@ def steps(app):
     yield lambda: aw.get_root() is None or not aw.get_visible()
     undo_annotation()
     check(open(target, "rb").read() == before, "Annoter : l'original gardé est remis tel quel")
+    # TIFF de plusieurs pages : une seule aurait été réécrite, les autres perdues
+    from argos.ui.annotate import AnnotateWindow
+    scan = os.path.join(tempfile.mkdtemp(), "scan.tif")
+    subprocess.run(["convert", "-size", "40x40", "xc:red", "xc:blue", scan], check=True)
+    before_scan = open(scan, "rb").read()
+    multi, asked = AnnotateWindow(win, scan), []
+    multi.save_as = lambda: asked.append(True)
+    multi.save()
+    check(asked and open(scan, "rb").read() == before_scan,
+          "Annoter un TIFF de plusieurs pages : « Enregistrer sous », rien de perdu")
+    multi.destroy()
     # Annoter conserve le dessin si une autre application remplace la photo depuis l'ouverture.
     source = os.path.join(TMP, "source.jpg")
     shutil.copyfile(win.images[0].path, source)
