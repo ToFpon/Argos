@@ -15,15 +15,15 @@ msgstr ""
 msgid "Visionneuse de photos simple et rapide"
 msgstr ""
 
-#: argos/backend/edit.py:138
+#: argos/backend/edit.py:139
 msgid "ImageMagick a dépassé le délai de cinq minutes."
 msgstr ""
 
-#: argos/backend/edit.py:252 argos/backend/imagetools.py:173
+#: argos/backend/edit.py:266 argos/backend/imagetools.py:173
 msgid "La photo a changé pendant l’enregistrement. Elle a été conservée."
 msgstr ""
 
-#: argos/backend/edit.py:316
+#: argos/backend/edit.py:338
 msgid "La photo a changé depuis l’enregistrement. Elle a été conservée."
 msgstr ""
 
@@ -51,19 +51,19 @@ msgstr ""
 msgid "ImageMagick n'est pas installé"
 msgstr ""
 
-#: argos/backend/imagetools.py:260
+#: argos/backend/imagetools.py:267
 msgid "Aucune image n'a pu être traitée"
 msgstr ""
 
-#: argos/backend/imagetools.py:184
+#: argos/backend/imagetools.py:185
 msgid "{0} ({1} sur {2})"
 msgstr ""
 
-#: argos/backend/imagetools.py:204
+#: argos/backend/imagetools.py:209
 msgid "ImageMagick a échoué"
 msgstr ""
 
-#: argos/backend/imagetools.py:207
+#: argos/backend/imagetools.py:212
 msgid "Décodeur HEIC absent ? Installez-le avec :\n{0}"
 msgstr ""
 

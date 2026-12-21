@@ -59,3 +59,39 @@ class SaveConflictTest(unittest.TestCase):
             edit.write_surface(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4), str(self.path),
                                replace=True, undo=undo)
         self.assertFalse(self.path.exists())
+
+    def test_export_changed_destination(self):
+        import cairo
+        surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)
+        other = self.folder / "autre.png"
+        other.write_bytes(b"nouvelle photo")
+        sync = os.fsync
+
+        def swap(fd):
+            sync(fd)
+            if other.exists():
+                os.replace(other, self.path)
+
+        with patch.object(os, "fsync", swap), self.assertRaises(edit.EditError):
+            edit.write_surface(surface, str(self.path), replace=True)
+        self.assertEqual(self.path.read_bytes(), b"nouvelle photo")
+        self.assertFalse(list(self.folder.glob(".argos-*")))
+        self.assertEqual(edit.write_surface(surface, str(self.path), replace=True), str(self.path))
+
+    @unittest.skipUnless(edit.magick_command(), "ImageMagick")
+    def test_export_new_destination_taken(self):
+        import subprocess
+        subprocess.run(edit.magick_command() + ["-size", "20x10", "xc:red", str(self.path)], check=True)
+        dest = self.folder / "export.png"
+        sync = os.fsync
+
+        def arrive(fd):
+            sync(fd)
+            if not dest.exists():
+                dest.write_bytes(b"autre photo")
+
+        with patch.object(os, "fsync", arrive):
+            written = edit.apply(str(self.path), str(dest), rotation=1, replace=True)
+        self.assertEqual(dest.read_bytes(), b"autre photo")
+        self.assertEqual(Path(written), self.folder / "export (2).png")
+        self.assertTrue(Path(written).read_bytes().startswith(b"\x89PNG"))
