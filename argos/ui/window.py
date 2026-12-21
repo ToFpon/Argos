@@ -1366,11 +1366,10 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
                 return False
             self.go(-1)
             return True
-        if keyval == Gdk.KEY_Home:
-            self.show_index(0)
-            return True
-        if keyval == Gdk.KEY_End:
-            self.show_index(len(self.images) - 1)
+        if keyval in (Gdk.KEY_Home, Gdk.KEY_End):
+            first = keyval == Gdk.KEY_Home
+            if self.images and self.index != (0 if first else len(self.images) - 1):
+                self.guard(lambda: self.show_index(0 if first else len(self.images) - 1))
             return True
         if keyval == Gdk.KEY_Escape:
             if self.slideshow_running():
