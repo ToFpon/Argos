@@ -69,6 +69,16 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.7" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Photos and edits are better protected: renaming a link no longer replaces the photo it points to; a photo changed or replaced during a save, or before Undo, is kept instead of being overwritten</li>
+          <li>Convert / resize: a write error or a cancellation while flushing to disk keeps the original; a refused folder no longer stops the whole batch</li>
+          <li>Saving: an ImageMagick timeout no longer blocks the photo; annotations: a change made during a save is no longer lost</li>
+          <li>Thanks to Codex for these contributions</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.6" date="2026-12-09">
       <description>
         <ul>

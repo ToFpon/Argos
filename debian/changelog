@@ -1,3 +1,19 @@
+argos-viewer (0.4.7~noble1) noble; urgency=medium
+
+  * Photos et retouches mieux protégées : un lien renommé ne remplace plus
+    la photo qu'il vise ; une photo modifiée ou remplacée pendant un
+    enregistrement, ou avant « Annuler », est conservée au lieu d'être
+    écrasée.
+  * Convertir / redimensionner : une erreur d'écriture ou une annulation
+    pendant la mise sur disque garde l'original ; un dossier refusé
+    n'arrête plus tout le lot.
+  * Enregistrement : un délai d'ImageMagick dépassé ne bloque plus la
+    photo ; annotations : une modification faite pendant l'enregistrement
+    n'est plus perdue.
+  * Merci à Codex pour ces contributions.
+
+ -- Tof <nourpon@gmail.com>  Mon, 21 Dec 2026 12:54:13 +0000
+
 argos-viewer (0.4.6~noble1) noble; urgency=medium
 
   * Les miniatures remplissent la grille de haut en bas, dans l'ordre de
