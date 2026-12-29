@@ -302,6 +302,15 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
 - Banc d'essai : `apt install heif-gdk-pixbuf libheif-examples libheif-plugin-dav1d libheif-plugin-aomenc` (heif-enc
   -A fabrique les AVIF ; `convert … plasma:fractal` pour une image de photo).
 
+## Mémoire en passant vite sur une série (décembre 2026, retour de Tof : « trop d'images chargées » de temps à autre dans le journal ; `test_memory`)
+
+- Reproduit : 26 TIFF de 8 Mo décodés, une photo toutes les 15 ms → 6,7 Go en 45 s, sans fin. Deux causes :
+  - une photo lue mais déjà dépassée restait inscrite dans `Loader._posted` tant que GLib, occupé à dessiner, ne la livrait pas
+    (258 en attente) → `request` retire celles qu'on n'attend plus, et la fonction confiée à GLib ne tient jamais la photo ;
+  - la bibliothèque C garde pour elle les blocs libérés de moins de 32 Mo (seuil qui monte tout seul) → `app._give_memory_back`
+    (mallopt, M_MMAP_THRESHOLD à 1 Mio) : ils repartent au système. Depuis : 0,4 Go, stable, tous formats.
+- Le message exact vu chez Tof n'est pas connu, ni reproduit ici (rendu logiciel, pas de carte graphique).
+
 ## Audit de novembre 2026 (tests `test_audit`, ils échouent sur l'ancien code ; « deux Ctrl+S » dans ui_smoke)
 
 - ImageMagick lit « %d », « %o », « %x »… d'un chemin comme un GABARIT, à l'entrée comme à la sortie, et « %% »

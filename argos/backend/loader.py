@@ -204,7 +204,7 @@ class Loader:
         self._lock = threading.Lock()
         self._wanted: list[str] = []
         self._waiters: dict[str, list[Callable]] = {}
-        self._posted: dict[object, tuple[str, Callable]] = {}
+        self._posted: dict[object, tuple[str, Callable, Picture]] = {}
         self._event = threading.Event()
         self._busy: Optional[str] = None
         threading.Thread(target=self._run, daemon=True, name="argos-loader").start()
@@ -221,7 +221,7 @@ class Loader:
             self._cache.pop(path, None)
             if self._busy == path:
                 self._busy = None  # le fil unique écartera le résultat en cours
-            for token, (name, cb) in list(self._posted.items()):
+            for token, (name, cb, _pic) in list(self._posted.items()):
                 if name == path:
                     del self._posted[token]
                     self._waiters.setdefault(path, []).append(cb)
@@ -238,15 +238,16 @@ class Loader:
             self._busy = None
 
     def _delivery(self, path, pic, callback):
-        """Sous verrou : inscrire le rappel avant de le confier à GLib, hors verrou."""
+        """Sous verrou : inscrire le rappel avant de le confier à GLib, hors verrou. La photo n'est tenue que par
+        cette inscription, jamais par ce qui attend dans GLib : dépassée, elle s'en va tout de suite."""
         token = object()
-        self._posted[token] = (path, callback)
+        self._posted[token] = (path, callback, pic)
 
         def deliver():
             with self._lock:
                 item = self._posted.pop(token, None)
             if item is not None:
-                item[1](pic)
+                item[1](item[2])
             return False
         return deliver
 
@@ -264,6 +265,9 @@ class Loader:
                 self._waiters.setdefault(path, []).append(callback)
             keep = set(preload) | {path}
             self._waiters = {p: cbs for p, cbs in self._waiters.items() if p in keep}
+            # Photos lues mais dépassées avant d'avoir été montrées : GLib ne les livre que lorsqu'il souffle, et en
+            # passant vite il s'en empilait des centaines, toutes décodées en mémoire
+            self._posted = {t: item for t, item in self._posted.items() if item[0] in keep}
             self._wanted = [p for p in (path,) + tuple(preload) if p not in self._cache and p != self._busy]
         self._event.set()
         if deliver is not None:

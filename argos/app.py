@@ -149,10 +149,21 @@ def _process_name(name: str):
         pass
 
 
+def _give_memory_back():
+    """Photo refermée : sa mémoire repart tout de suite au système. Sans ce réglage, la bibliothèque C garde pour elle
+    les blocs de moins de 32 Mo (une photo de 8 Mpx) : un défilement rapide laissait des gigaoctets à Argos."""
+    try:
+        import ctypes
+        ctypes.CDLL(None).mallopt(-3, 1024 * 1024)                       # -3 = M_MMAP_THRESHOLD
+    except (OSError, AttributeError):
+        pass
+
+
 def main(argv=None) -> int:
     if "--version" in (argv or sys.argv[1:]):
         print(f"{APP_NAME} {VERSION}")
         return 0
     _process_name("argos-viewer")
+    _give_memory_back()
     GLib.set_prgname(APP_ID)
     return ArgosApp().run(argv if argv is not None else sys.argv)
