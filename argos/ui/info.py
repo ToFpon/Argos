@@ -187,7 +187,7 @@ class InfoPanel(Gtk.ScrolledWindow):
             duration, codecs = 0.0, ()
             video = not os.path.isdir(path) and is_video(path)
             if video:
-                w, h, duration, codecs = probe_video(path)
+                w, h, duration, codecs, _deep = probe_video(path)
                 fmt = os.path.splitext(path)[1].lstrip(".").upper()
             elif not os.path.isdir(path):
                 w, h = image_size(path) or (0, 0)          # sans décoder (AVIF : get_file_info décodait tout)

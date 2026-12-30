@@ -109,6 +109,21 @@ def videos_step(win):
     win.go(1)
     yield lambda: win.picture is not None and win.picture.path.endswith("3 photo.jpg")
     check(not win.showing_video() and win.view.texture is not None, "photo suivante : la vidéo s'arrête")
+    # vu chez Tof (30/12/2026) : GTK ne libérait aucune vidéo, Argos tombait au bout de quelques dizaines
+    def opened() -> tuple:
+        return len(os.listdir("/proc/self/fd")), len(os.listdir("/proc/self/task"))
+    counts = []
+    for turn in range(16):
+        win.show_index(1)
+        yield lambda: win.showing_video() and win.video.get_media_stream() is not None \
+            and win.video.get_media_stream().get_playing()
+        win.show_index(2)
+        yield lambda: win.picture is not None and win.picture.path.endswith("3 photo.jpg")
+        yield 400
+        counts.append(opened())
+    first, last = counts[5], counts[-1]
+    check(last[0] <= first[0] + 6 and last[1] <= first[1] + 6,
+          f"vidéos quittées : rien ne reste ouvert (fichiers, fils : {first} puis {last})")
     # diaporama : la vidéo est sautée
     win.show_index(0)
     yield lambda: win.picture is not None and win.picture.path.endswith("1 photo.jpg")

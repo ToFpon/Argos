@@ -21,6 +21,7 @@ from ..backend import edit, folder as fold  # noqa: E402
 from ..backend.loader import Loader, Picture  # noqa: E402
 from ..i18n import LANGUAGE, decimal, ntr, tr  # noqa: E402
 from ..settings import settings  # noqa: E402
+from . import video  # noqa: E402
 from .common import alert, shown, toast  # noqa: E402
 from .gallery import Filmstrip, Grid, nearest_size, step_size, store_of  # noqa: E402
 from .filemenu import FileMenu  # noqa: E402
@@ -259,6 +260,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
                       self.show_file_menu(self.video.get_parent(), self.images[self.index].path, x, y))
         self.video.add_controller(right)
         self._video_error_id = 0
+        self._video_path = ""                   # vidéo ouverte
         overlay.add_overlay(self.video)
         overlay.add_overlay(self.error_page)
         self._arrows = []
@@ -887,7 +889,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         self.index = i
         entry = self.images[i]
         self._shown_path = entry.path
-        if self.showing_video() and (self.video.get_file() is None or self.video.get_file().get_path() != entry.path):
+        if self.showing_video() and self._video_path != entry.path:
             self._stop_video()                      # on quitte la vidéo : le son s'arrête tout de suite
         self.filmstrip.show_index(i)
         self.viewer_title.set_title(shown(entry.name))
@@ -910,7 +912,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
         if pic.video:
             self.error_page.set_visible(False)
             self.view.set_picture(None)
-            self._play(pic.path)
+            self._play(pic.path, pic.gpu)
         elif pic.error:
             self._stop_video()
             self.error_page.set_icon_name("image-missing-symbolic")
@@ -946,17 +948,15 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
     def showing_video(self) -> bool:
         return self.video.get_visible()
 
-    def _play(self, path: str):
+    def _play(self, path: str, gpu: bool = False):
         """Vidéo affichée : lue tout de suite par Gtk.Video (GStreamer). Format illisible : page d'erreur."""
-        if self.video.get_visible() and self.video.get_file() is not None and \
-                self.video.get_file().get_path() == path:
+        if self.video.get_visible() and self._video_path == path:
             return
         self._stop_video()
         self.video.set_visible(True)
-        self.video.set_filename(path)
-        stream = self.video.get_media_stream()
-        if stream is not None:
-            self._video_error_id = stream.connect("notify::error", self._on_video_error)
+        self._video_path = path
+        stream = video.play(self.video, path, gpu)
+        self._video_error_id = stream.connect("notify::error", self._on_video_error)
 
     def _on_video_error(self, stream, _pspec):
         err = stream.get_error()
@@ -975,12 +975,10 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
 
     def _stop_video(self):
         stream = self.video.get_media_stream()
-        if stream is not None:
-            if self._video_error_id:
-                stream.disconnect(self._video_error_id)
-            stream.pause()
-        self._video_error_id = 0
-        self.video.set_file(None)
+        if stream is not None and self._video_error_id:
+            stream.disconnect(self._video_error_id)
+        self._video_error_id, self._video_path = 0, ""
+        video.stop(self.video)
         self.video.set_visible(False)
 
     def toggle_video(self):

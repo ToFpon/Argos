@@ -302,6 +302,16 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
 - Banc d'essai : `apt install heif-gdk-pixbuf libheif-examples libheif-plugin-dav1d libheif-plugin-aomenc` (heif-enc
   -A fabrique les AVIF ; `convert … plasma:fractal` pour une image de photo).
 
+## Vidéos jamais libérées (30/12/2026, plantage chez Tof : « gst_poll_read_control: assertion 'set != NULL' failed »)
+
+- Ce message veut dire « plus aucun fichier à ouvrir » (1024 au plus). Chaque vidéo quittée laissait 12 fichiers, 13 fils et
+  50 Mo : chute vers la 85e. Trois défauts de GTK 4.14, décrits et contournés dans `ui/video.py` ; ne JAMAIS appeler
+  `Gtk.Video.set_file` / `set_filename`, seulement `video.play` / `video.stop`. Mesuré après : 320 vidéos, rien ne monte.
+- Écarté : rattraper le contexte OpenGL oublié par un « emission hook » sur Gst.Bin (plante, les éléments sont en construction).
+- LIMITE : les vidéos 4K en 10 bits passent encore par la carte graphique (`Picture.gpu`), 2 fichiers et ~9 Mo perdus chacune.
+- PIÈGE d'essai : sans gstreamer1.0-libav, un MP4 ne se lit pas ici, et la fuite paraît bien plus petite. Mesurer sur une vidéo
+  qui se lit VRAIMENT. Testé : `videos_step` d'ui_smoke.
+
 ## Mémoire en passant vite sur une série (décembre 2026, retour de Tof : « trop d'images chargées » de temps à autre dans le journal ; `test_memory`)
 
 - Reproduit : 26 TIFF de 8 Mo décodés, une photo toutes les 15 ms → 6,7 Go en 45 s, sans fin. Deux causes :
