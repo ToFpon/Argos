@@ -1,3 +1,10 @@
+argos-viewer (0.4.12~noble1) noble; urgency=medium
+
+  * Vidéos : Argos ne tombe plus après en avoir regardé quelques dizaines.
+    Chaque vidéo quittée restait ouverte, avec toute sa mémoire.
+
+ -- Tof <nourpon@gmail.com>  Wed, 30 Dec 2026 08:12:00 +0000
+
 argos-viewer (0.4.11~noble1) noble; urgency=medium
 
   * Passer vite sur une série de photos ne remplit plus la mémoire :
