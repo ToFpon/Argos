@@ -1,6 +1,6 @@
 """Panneau des propriétés (I) : fichier (nom, dossier, taille, format, dimensions, date) et prise de vue (EXIF :
 date, appareil, objectif, exposition, ouverture, sensibilité, focale) lue par GExiv2 si présent
-(gir1.2-gexiv2-0.10, la bibliothèque de Nautilus et Shotwell ; en Recommends). Lecture dans un fil."""
+(gir1.2-gexiv2-0.10, ou 0.16 depuis Ubuntu 26.10 ; la bibliothèque de Nautilus et Shotwell ; en Recommends). Lecture dans un fil."""
 
 from __future__ import annotations
 
@@ -14,13 +14,13 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import GLib, Gtk, Pango  # noqa: E402
 
+from ..backend.edit import gexiv2  # noqa: E402
 from ..backend.folder import human_size  # noqa: E402
 from ..i18n import LANGUAGE, decimal, tr  # noqa: E402
 from .common import clear_box, shown  # noqa: E402
 
 try:
-    gi.require_version("GExiv2", "0.10")
-    from gi.repository import GExiv2  # noqa: E402
+    GExiv2 = gexiv2()
 except (ValueError, ImportError):
     GExiv2 = None
 

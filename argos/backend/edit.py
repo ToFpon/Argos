@@ -205,14 +205,23 @@ def pixbuf_writable(path: str) -> bool:
     return fmt is not None and any(f.get_name() == fmt and f.is_writable() for f in GdkPixbuf.Pixbuf.get_formats())
 
 
+def gexiv2():
+    """GExiv2 : 0.10, ou 0.16 depuis Ubuntu 26.10 (les mêmes fonctions). ValueError ou ImportError s'il n'est pas là."""
+    import gi
+    try:
+        gi.require_version("GExiv2", "0.10")
+    except ValueError:
+        gi.require_version("GExiv2", "0.16")
+    from gi.repository import GExiv2
+    return GExiv2
+
+
 def _copy_metadata(src: str, dest: str):
     """EXIF / XMP / IPTC de la photo d'origine (date, appareil, auteur) recopiés dans l'image annotée, orientation
     remise à « normale » (les pixels sont déjà tournés) et vignette EXIF retirée (elle montrerait la photo sans les
     annotations). Sans GExiv2 ou sur un format qu'il refuse : rien, l'image reste bonne."""
     try:
-        import gi
-        gi.require_version("GExiv2", "0.10")
-        from gi.repository import GExiv2
+        GExiv2 = gexiv2()
         m = GExiv2.Metadata()
         m.open_path(src)
         m.set_orientation(GExiv2.Orientation.NORMAL)

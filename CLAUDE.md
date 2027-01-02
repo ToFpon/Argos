@@ -356,6 +356,13 @@ Nom : Argos le géant aux cent yeux (et le chien d'Ulysse, le seul à le reconna
   F2 sur la photo affichée : passer par guard après validation du nom car _renamed recharge la photo.
   Revérifier la disponibilité du nom après une éventuelle sauvegarde (ui_smoke, F2 annulé).
 
+## Ubuntu 26.10 (janvier 2027, essayée en vrai : mmdebstrap stonking, GTK 4.24, libadwaita 1.10, Python 3.14)
+
+- GExiv2 y est en 0.16 (mêmes fonctions) → `edit.gexiv2`, seul endroit où il est chargé. Sans lui, propriétés de prise de vue
+  vides, et une photo annotée perdait ses métadonnées sans un mot.
+- Dossier relu pendant une sélection multiple (photo qui arrive) : elle se réduisait à une seule photo, sur toutes les
+  versions → `Grid.select_paths` la remet (« les 2 choisies le restent » d'ui_smoke).
+
 ## Tests
 
 ```sh
@@ -379,7 +386,7 @@ tools/screenshot.py SORTIE.png CHEMIN [--dark] [--size=LxH] [--zoom=F] [--info] 
    commande et processus `argos-viewer` (l'Exec du .desktop et le nom du processus doivent concorder : icône du
    Moniteur système), code privé dans /usr/share/argos-viewer, identifiant io.github.argos.Argos inchangé. Repris de
    Calypso : debian/ (rules, bin, install, manpages), `.github/workflows/release-deb.yml` (commit « Version… »),
-   `tools/ppa.sh` (ppa:nourpon/argos, noble puis resolute), `tools/site.sh` (dossier Argos des pages perso Free).
+   `tools/ppa.sh` (ppa:nourpon/argos, noble, resolute, stonking), `tools/site.sh` (dossier Argos des pages perso Free).
    Recommends : imagemagick, gir1.2-gexiv2-0.10, webp-pixbuf-loader, heif-gdk-pixbuf, librsvg2-common. Vérifié :
    dpkg-buildpackage, lintian sans remarque, appstreamcli, installé puis lancé (python3.12).
    Site (`site/index.html`, anglais, tons dorés ; Odysseus bleu, Ithaca violet, Nausicaa orange, Calypso turquoise,

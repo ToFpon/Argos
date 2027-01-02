@@ -277,6 +277,20 @@ class Grid(_SizedGrid, Gtk.ScrolledWindow):
         if item is not None:
             self.emit("open", item.entry)
 
+    def select_paths(self, paths: set) -> bool:
+        """Sélection remise telle quelle après une relecture du dossier ; faux si plus rien n'en reste."""
+        model = self.selection.get_model()
+        if model is None or not paths:
+            return False
+        bits, every = Gtk.Bitset.new_empty(), Gtk.Bitset.new_range(0, model.get_n_items())
+        for i in range(model.get_n_items()):
+            if model.get_item(i).entry.path in paths:
+                bits.add(i)
+        if bits.is_empty():
+            return False
+        self.selection.set_selection(bits, every)
+        return True
+
     def select_path(self, path: str):
         model = self.selection.get_model()
         if model is None:

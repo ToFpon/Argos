@@ -744,6 +744,15 @@ def steps(app):
     yield 50
     check(len(win.grid.selected_entries()) == 2 and "2 " in win.browser_status.get_label(),
           "sélection multiple : 2 photos, barre d'état")
+    extra, seen = os.path.join(os.path.dirname(two[0]), "zz ajoutée.png"), len(win.images)
+    shutil.copy(next(e.path for e in win.images if e.path.lower().endswith((".png", ".jpg"))), extra)
+    yield lambda: len(win.images) == seen + 1
+    yield 50
+    check(sorted(e.path for e in win.grid.selected_entries()) == sorted(two),
+          "photo arrivée dans le dossier : les 2 choisies le restent")
+    os.remove(extra)
+    yield lambda: len(win.images) == seen
+    yield 50
     labels = []
     menu = win.file_menu(two[0])
     for i in range(menu.get_n_items()):

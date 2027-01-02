@@ -80,9 +80,7 @@ class LoaderTest(unittest.TestCase):
     def test_exif_orientation_applied(self):
         p = os.path.join(self.d, "tel.jpg")
         make(p, "40x20")
-        import gi
-        gi.require_version("GExiv2", "0.10")
-        from gi.repository import GExiv2
+        GExiv2 = edit.gexiv2()
         md = GExiv2.Metadata()
         md.open_path(p)
         md.try_set_tag_string("Exif.Image.Orientation", "6")     # 6 = à tourner d'un quart à droite

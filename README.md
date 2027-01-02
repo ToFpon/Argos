@@ -44,7 +44,7 @@ installed GTK4 theme).
 - Default photo viewer switch, English, French and German.
 
 ### Install
-Ubuntu 24.04 / 26.04, Zorin OS 18, Linux Mint 22:
+Ubuntu 24.04 / 26.04 / 26.10, Zorin OS 18, Linux Mint 22:
 ```sh
 sudo add-apt-repository ppa:nourpon/argos
 sudo apt update && sudo apt install argos-viewer
@@ -93,7 +93,7 @@ couleur d'accent, thème GTK4 installé).
 - Interrupteur « Visionneuse de photos par défaut », anglais, français et allemand.
 
 ### Installation
-Ubuntu 24.04 / 26.04, Zorin OS 18, Linux Mint 22 :
+Ubuntu 24.04 / 26.04 / 26.10, Zorin OS 18, Linux Mint 22 :
 ```sh
 sudo add-apt-repository ppa:nourpon/argos
 sudo apt update && sudo apt install argos-viewer

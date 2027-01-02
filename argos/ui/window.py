@@ -495,6 +495,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
                 return
         dirs, images = result
         current = self.images[self.index].path if 0 <= self.index < len(self.images) else None
+        chosen = {e.path for e in self.grid.selected_entries()}
         self.dirs, self.images = dirs, images
         self.grid.set_model(store_of(images))          # photos seulement : les dossiers sont dans l'arbre (gThumb)
         self.filmstrip.set_model(store_of(images))
@@ -538,7 +539,7 @@ class MainWindow(FileMenu, Adw.ApplicationWindow):
                 self.index = i
                 self.filmstrip.show_index(i)
                 self._sync_status()
-        elif current:
+        elif not self.grid.select_paths(chosen) and current:      # dossier relu : ce qui était choisi le reste
             self.grid.select_path(current)
 
     def _index_of(self, path: str) -> int:

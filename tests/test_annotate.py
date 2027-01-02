@@ -18,8 +18,7 @@ from gi.repository import GdkPixbuf  # noqa: E402
 from argos.backend import edit  # noqa: E402
 
 try:
-    gi.require_version("GExiv2", "0.10")
-    from gi.repository import GExiv2  # noqa: E402
+    GExiv2 = edit.gexiv2()
 except (ImportError, ValueError):
     GExiv2 = None
 
