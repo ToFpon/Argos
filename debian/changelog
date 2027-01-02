@@ -1,3 +1,13 @@
+argos-viewer (0.4.13~noble1) noble; urgency=medium
+
+  * Plusieurs photos choisies le restent quand le dossier change ; il
+    n'en restait qu'une.
+  * Ubuntu 26.10 : les informations de prise de vue s'affichent, et
+    une photo annotée garde les siennes.
+  * Disponible dans le PPA pour Ubuntu 26.10.
+
+ -- Tof <nourpon@gmail.com>  Sat, 02 Jan 2027 13:15:23 +0000
+
 argos-viewer (0.4.12~noble1) noble; urgency=medium
 
   * Vidéos : Argos ne tombe plus après en avoir regardé quelques dizaines.

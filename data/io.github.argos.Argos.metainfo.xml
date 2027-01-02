@@ -69,6 +69,15 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.13" date="2027-01-02">
+      <description>
+        <ul>
+          <li>Several selected photos stay selected when the folder changes; only one was left</li>
+          <li>Ubuntu 26.10: shooting details are shown, and an annotated photo keeps its own</li>
+          <li>Available in the PPA for Ubuntu 26.10</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.12" date="2026-12-30">
       <description>
         <ul>
